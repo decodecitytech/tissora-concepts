@@ -182,7 +182,7 @@ export function ContactSection() {
           {/* Right Column: Scroll-Reveal Frosted Form Over Sticky Image */}
           <div
             ref={formCardRef}
-            className="transform-gpu rounded-2xl border border-white/15 bg-[#111215]/78 p-7 shadow-[0_32px_80px_rgba(0,0,0,0.65)] backdrop-blur-md will-change-transform sm:p-10 lg:col-span-7"
+            className="rounded-2xl border border-white/15 bg-[#111215]/75 p-7 shadow-[0_32px_80px_rgba(0,0,0,0.65)] backdrop-blur-xl sm:p-10 lg:col-span-7"
           >
             {submitted ? (
               <div className="flex min-h-[360px] flex-col items-center justify-center text-center">
