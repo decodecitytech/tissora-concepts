@@ -1,0 +1,333 @@
+"use client";
+
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { ArrowRight, CheckCircle2, Mail, MapPin, Phone } from "lucide-react";
+import { CORE_SERVICES } from "@/data/navigation";
+
+export function ContactSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const bgImgRef = useRef<HTMLImageElement>(null);
+  const leftRef = useRef<HTMLDivElement>(null);
+  const formCardRef = useRef<HTMLDivElement>(null);
+
+  const [selectedServices, setSelectedServices] = useState<string[]>([
+    "Event Decorations",
+  ]);
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
+  const [eventDetails, setEventDetails] = useState("");
+  const [submitted, setSubmitted] = useState(false);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    const ctx = gsap.context(() => {
+      // Subtle slow zoom on the sticky 100vh background as the user scrolls through
+      if (bgImgRef.current) {
+        gsap.fromTo(
+          bgImgRef.current,
+          { scale: 1.1 },
+          {
+            scale: 1,
+            ease: "none",
+            scrollTrigger: {
+              trigger: section,
+              start: "top bottom",
+              end: "bottom bottom",
+              scrub: 0.5,
+            },
+          }
+        );
+      }
+
+      // Left intro reveals smoothly over the sticky background
+      if (leftRef.current) {
+        gsap.fromTo(
+          leftRef.current,
+          { y: 70, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: section,
+              start: "top 45%",
+              end: "top 5%",
+              scrub: 0.5,
+            },
+          }
+        );
+      }
+
+      // Frosted form glides up & reveals over the locked sticky background
+      if (formCardRef.current) {
+        gsap.fromTo(
+          formCardRef.current,
+          { y: 140, opacity: 0, scale: 0.96 },
+          {
+            y: 0,
+            opacity: 1,
+            scale: 1,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: section,
+              start: "top 35%",
+              end: "bottom 92%",
+              scrub: 0.55,
+            },
+          }
+        );
+      }
+    }, section);
+
+    return () => ctx.revert();
+  }, []);
+
+  const toggleService = (label: string) => {
+    setSelectedServices((prev) =>
+      prev.includes(label)
+        ? prev.filter((item) => item !== label)
+        : [...prev, label]
+    );
+  };
+
+  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (!name.trim() || !email.trim()) return;
+    setSubmitted(true);
+  };
+
+  return (
+    <section
+      id="contact"
+      ref={sectionRef}
+      className="relative bg-[#111215] text-white"
+      style={{ overflowX: "clip" }}
+    >
+      {/* Sticky Full-Viewport Background Layer */}
+      <div className="sticky top-0 h-screen w-full overflow-hidden">
+        <img
+          ref={bgImgRef}
+          src="/images/contact-bg.jpg"
+          alt=""
+          aria-hidden="true"
+          className="h-full w-full object-cover will-change-transform"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#111215]/75 via-[#111215]/45 to-[#111215]/90"
+        />
+      </div>
+
+      {/* Scroll-Reveal Content Rising Above the Sticky Background */}
+      <div className="relative z-10 mx-auto -mt-[45vh] max-w-7xl px-6 pb-28 lg:px-10 lg:pb-36">
+        <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-12 lg:gap-16">
+          {/* Left Column: Clean Editorial Intro */}
+          <div ref={leftRef} className="lg:col-span-5">
+            <div className="mb-5 flex items-center gap-3.5">
+              <span className="bg-gold-metallic h-6 w-[2px]" />
+              <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-white">
+                04 / Start Planning
+              </span>
+            </div>
+
+            <h2 className="font-[family-name:var(--font-sans)] text-4xl font-bold leading-[1.04] tracking-tight text-white sm:text-5xl lg:text-[3.4rem]">
+              Begin Your
+              <span className="text-gold-metallic block font-[family-name:var(--font-serif)] italic font-semibold tracking-normal">
+                Celebration.
+              </span>
+            </h2>
+
+            <p className="mt-5 max-w-sm text-[15px] leading-relaxed text-white/85">
+              Share your occasion, preferred dates, and vision—our planning team
+              will respond within 24 hours with a tailored proposal.
+            </p>
+
+            <div className="mt-10 space-y-4 border-t border-white/15 pt-7">
+              <a
+                href="mailto:hello@tissoraconcepts.com"
+                className="group flex items-center gap-3.5 text-sm text-white/90 transition-colors hover:text-[#edd37e]"
+              >
+                <span className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-[#111215]/60 text-[#e0b95a] backdrop-blur-md transition-colors group-hover:border-[#e0b95a]">
+                  <Mail className="h-4 w-4" strokeWidth={1.6} />
+                </span>
+                <span>hello@tissoraconcepts.com</span>
+              </a>
+
+              <a
+                href="tel:+919820000000"
+                className="group flex items-center gap-3.5 text-sm text-white/90 transition-colors hover:text-[#edd37e]"
+              >
+                <span className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-[#111215]/60 text-[#e0b95a] backdrop-blur-md transition-colors group-hover:border-[#e0b95a]">
+                  <Phone className="h-4 w-4" strokeWidth={1.6} />
+                </span>
+                <span>+91 98200 00000</span>
+              </a>
+
+              <div className="flex items-center gap-3.5 text-sm text-white/80">
+                <span className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-[#111215]/60 text-[#e0b95a] backdrop-blur-md">
+                  <MapPin className="h-4 w-4" strokeWidth={1.6} />
+                </span>
+                <span>Mumbai &amp; Bengaluru &bull; Pan-India</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Column: Scroll-Reveal Frosted Form Over Sticky Image */}
+          <div
+            ref={formCardRef}
+            className="rounded-2xl border border-white/15 bg-[#111215]/75 p-7 shadow-[0_32px_80px_rgba(0,0,0,0.65)] backdrop-blur-xl sm:p-10 lg:col-span-7"
+          >
+            {submitted ? (
+              <div className="flex min-h-[360px] flex-col items-center justify-center text-center">
+                <div className="flex h-14 w-14 items-center justify-center rounded-full border border-[#e0b95a]/45 bg-[#e0b95a]/15 text-[#edd37e]">
+                  <CheckCircle2 className="h-7 w-7" strokeWidth={1.6} />
+                </div>
+                <h3 className="mt-6 font-[family-name:var(--font-serif)] text-3xl font-medium text-white">
+                  Inquiry Received
+                </h3>
+                <p className="mt-3 max-w-md text-sm leading-relaxed text-[#c7c4bc]">
+                  Thank you, <span className="text-white">{name}</span>. Our
+                  planning team will write to{" "}
+                  <span className="text-[#edd37e]">{email}</span> within 24
+                  hours to discuss{" "}
+                  {selectedServices.length > 0
+                    ? selectedServices.join(", ")
+                    : "your upcoming event"}
+                  .
+                </p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSubmitted(false);
+                    setName("");
+                    setEmail("");
+                    setPhone("");
+                    setEventDetails("");
+                  }}
+                  className="mt-8 rounded-full border border-white/20 px-6 py-2.5 text-xs font-semibold uppercase tracking-widest text-white transition hover:border-[#e0b95a] hover:text-[#edd37e]"
+                >
+                  Submit Another Inquiry
+                </button>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit} className="space-y-6">
+                <div>
+                  <span className="block text-[11px] font-semibold uppercase tracking-[0.2em] text-white/70">
+                    Select Services
+                  </span>
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    {CORE_SERVICES.map((service) => {
+                      const active = selectedServices.includes(service.label);
+                      return (
+                        <button
+                          key={service.id}
+                          type="button"
+                          onClick={() => toggleService(service.label)}
+                          className={`rounded-full border px-4 py-1.5 text-xs font-medium tracking-wide transition-all ${active
+                            ? "border-[#e0b95a] bg-[#e0b95a]/20 text-[#edd37e]"
+                            : "border-white/15 bg-white/[0.03] text-white/75 hover:border-white/35 hover:text-white"
+                            }`}
+                        >
+                          {service.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                  <div>
+                    <label
+                      htmlFor="contact-name"
+                      className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-white/60"
+                    >
+                      Full Name *
+                    </label>
+                    <input
+                      id="contact-name"
+                      type="text"
+                      required
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      placeholder="Your name"
+                      className="mt-2 w-full border-b border-white/20 bg-transparent px-1 py-2.5 text-sm text-white placeholder-white/35 transition focus:border-[#e0b95a] focus:outline-none"
+                    />
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="contact-email"
+                      className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-white/60"
+                    >
+                      Email Address *
+                    </label>
+                    <input
+                      id="contact-email"
+                      type="email"
+                      required
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder="you@example.com"
+                      className="mt-2 w-full border-b border-white/20 bg-transparent px-1 py-2.5 text-sm text-white placeholder-white/35 transition focus:border-[#e0b95a] focus:outline-none"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="contact-phone"
+                    className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-white/60"
+                  >
+                    Phone Number
+                  </label>
+                  <input
+                    id="contact-phone"
+                    type="tel"
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                    placeholder="+91 98200 00000"
+                    className="mt-2 w-full border-b border-white/20 bg-transparent px-1 py-2.5 text-sm text-white placeholder-white/35 transition focus:border-[#e0b95a] focus:outline-none"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="contact-details"
+                    className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-white/60"
+                  >
+                    Event Date, City &amp; Vision
+                  </label>
+                  <textarea
+                    id="contact-details"
+                    rows={3}
+                    value={eventDetails}
+                    onChange={(e) => setEventDetails(e.target.value)}
+                    placeholder="Share your tentative date, city or venue, guest count, and preferred aesthetic..."
+                    className="mt-2 w-full resize-none border-b border-white/20 bg-transparent px-1 py-2.5 text-sm text-white placeholder-white/35 transition focus:border-[#e0b95a] focus:outline-none"
+                  />
+                </div>
+
+                <div className="pt-2">
+                  <button
+                    type="submit"
+                    className="bg-gold-metallic group inline-flex w-full items-center justify-center gap-2.5 rounded-full px-7 py-3.5 text-sm font-semibold tracking-wide text-[#111215] shadow-lg transition-transform duration-200 hover:scale-[1.01] sm:w-auto"
+                  >
+                    <span>Request a Proposal</span>
+                    <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+                  </button>
+                </div>
+              </form>
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
