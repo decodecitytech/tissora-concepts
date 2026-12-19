@@ -1,7 +1,7 @@
 /**
- * Lightweight in-memory store holding compressed WebP Blobs (~185 MB total)
+ * Lightweight in-memory store holding compressed WebP Blobs
  * fetched once by Preloader so HeroSection never hits disk/network while scrolling,
- * while keeping decoded ImageBitmaps bounded to a small sliding window.
+ * with in-flight request deduplication to prevent duplicate fetches.
  */
 
 export const TOTAL_HERO_FRAMES = 213;
@@ -10,6 +10,8 @@ const frameBlobs: (Blob | null)[] = Array.from(
   { length: TOTAL_HERO_FRAMES },
   () => null
 );
+
+const inFlightRequests = new Map<number, Promise<Blob | null>>();
 
 export function getHeroFrameUrl(indexZeroBased: number): string {
   const padded = String(indexZeroBased + 1).padStart(4, "0");
@@ -35,11 +37,23 @@ export async function fetchHeroFrameBlob(
   const cached = getHeroFrameBlob(indexZeroBased);
   if (cached) return cached;
 
-  const res = await fetch(getHeroFrameUrl(indexZeroBased), {
-    cache: "force-cache",
-  });
-  if (!res.ok) return null;
-  const blob = await res.blob();
-  setHeroFrameBlob(indexZeroBased, blob);
-  return blob;
+  const existing = inFlightRequests.get(indexZeroBased);
+  if (existing) return existing;
+
+  const request = (async () => {
+    try {
+      const res = await fetch(getHeroFrameUrl(indexZeroBased), {
+        cache: "force-cache",
+      });
+      if (!res.ok) return null;
+      const blob = await res.blob();
+      setHeroFrameBlob(indexZeroBased, blob);
+      return blob;
+    } finally {
+      inFlightRequests.delete(indexZeroBased);
+    }
+  })();
+
+  inFlightRequests.set(indexZeroBased, request);
+  return request;
 }

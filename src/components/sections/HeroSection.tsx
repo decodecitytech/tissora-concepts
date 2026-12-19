@@ -105,8 +105,10 @@ export function HeroSection() {
 
       const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
       const rect = canvas.getBoundingClientRect();
-      const targetWidth = Math.max(1, Math.round(rect.width * dpr));
-      const targetHeight = Math.max(1, Math.round(rect.height * dpr));
+      // Never allocate a canvas buffer larger than the decoded frame itself
+      const capRatio = Math.min(1, bitmap.width / Math.max(1, rect.width * dpr));
+      const targetWidth = Math.max(1, Math.round(rect.width * dpr * capRatio));
+      const targetHeight = Math.max(1, Math.round(rect.height * dpr * capRatio));
 
       if (canvas.width !== targetWidth || canvas.height !== targetHeight) {
         canvas.width = targetWidth;
@@ -123,7 +125,7 @@ export function HeroSection() {
       const offsetY = (targetHeight - drawHeight) / 2;
 
       ctx.imageSmoothingEnabled = true;
-      ctx.imageSmoothingQuality = "medium";
+      ctx.imageSmoothingQuality = "low";
       ctx.drawImage(bitmap, offsetX, offsetY, drawWidth, drawHeight);
       return true;
     };
