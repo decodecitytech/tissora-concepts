@@ -71,25 +71,23 @@ export function TeamSection() {
               transition={{ duration: 0.5, delay: idx * 0.08 }}
               className="group flex flex-col"
             >
-              {/* Minimalist Architectural Monogram Portrait Frame */}
-              <div className="relative flex aspect-[4/5] w-full flex-col items-center justify-center overflow-hidden rounded-t-[140px] border border-[#111215]/10 bg-[#111215] p-8 text-center transition-colors duration-500 group-hover:border-[#cdad46]/50">
+              {/* Minimalist Architectural Arch Portrait Frame */}
+              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-t-[140px] border border-[#111215]/10 bg-[#111215] transition-colors duration-500 group-hover:border-[#cdad46]/50">
+                <img
+                  src={founder.image}
+                  alt={`${founder.name} — ${founder.role}, ${BRAND_PROFILE.name}`}
+                  className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                />
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-4 rounded-t-[124px] border border-[#e0b95a]/20 transition-colors duration-500 group-hover:border-[#edd37e]/45"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#111215]/60 via-transparent to-transparent"
                 />
-
-                <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.28em] text-white/40">
-                  0{idx + 1}
-                </span>
-
-                <span className="text-gold-metallic mt-5 font-[family-name:var(--font-serif)] text-6xl italic font-semibold tracking-tight sm:text-7xl">
-                  {founder.initials}
-                </span>
-
-                <div className="mt-5 h-px w-10 bg-[#e0b95a]/45 transition-all duration-500 group-hover:w-16 group-hover:bg-[#edd37e]" />
-
-                <span className="mt-4 text-[10px] font-semibold uppercase tracking-[0.26em] text-white/55">
-                  {founder.role}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-3.5 rounded-t-[126px] border border-[#e0b95a]/25 transition-colors duration-500 group-hover:border-[#edd37e]/55"
+                />
+                <span className="absolute bottom-4 left-1/2 -translate-x-1/2 font-mono text-[10px] font-semibold uppercase tracking-[0.26em] text-[#edd37e]">
+                  0{idx + 1} &bull; {founder.initials}
                 </span>
               </div>
 

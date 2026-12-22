@@ -57,6 +57,7 @@ export interface FounderMember {
   name: string;
   role: string;
   initials: string;
+  image: string;
   focus: string;
 }
 
@@ -224,6 +225,7 @@ export const FOUNDERS: FounderMember[] = [
     name: "Dipak Jayesh Chaturvedi",
     role: "Founder",
     initials: "DC",
+    image: "/images/founder-1.jpg",
     focus: "TISSORA EVENTS • Ahmedabad",
   },
   {
@@ -231,6 +233,7 @@ export const FOUNDERS: FounderMember[] = [
     name: "Madhav Shivratan Chandak",
     role: "Founder",
     initials: "MC",
+    image: "/images/founder-2.jpg",
     focus: "TISSORA EVENTS • Ahmedabad",
   },
   {
@@ -238,6 +241,7 @@ export const FOUNDERS: FounderMember[] = [
     name: "Dhruv Arvindkumar Modi",
     role: "Founder",
     initials: "DM",
+    image: "/images/founder-3.jpg",
     focus: "TISSORA EVENTS • Ahmedabad",
   },
 ];
