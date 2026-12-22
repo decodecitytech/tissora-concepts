@@ -6,7 +6,8 @@ import { AboutSection } from "@/components/sections/AboutSection";
 import { ServicesSection } from "@/components/sections/ServicesSection";
 import { SignatureExperiencesSection } from "@/components/sections/SignatureExperiencesSection";
 import { GallerySection } from "@/components/sections/GallerySection";
-import { TestimonialsSection } from "@/components/sections/TestimonialsSection";
+import { TeamSection } from "@/components/sections/TeamSection";
+import { ValuesSection } from "@/components/sections/ValuesSection";
 import { ContactSection } from "@/components/sections/ContactSection";
 
 export default function HomePage() {
@@ -19,7 +20,8 @@ export default function HomePage() {
       <ServicesSection />
       <SignatureExperiencesSection />
       <GallerySection />
-      <TestimonialsSection />
+      <TeamSection />
+      <ValuesSection />
       <ContactSection />
       <Footer />
     </main>

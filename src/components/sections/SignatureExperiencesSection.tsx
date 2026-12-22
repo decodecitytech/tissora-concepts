@@ -138,9 +138,9 @@ export function SignatureExperiencesSection() {
             </svg>
 
             <p className="text-[15px] leading-relaxed text-[#111215]/75">
-              Every memorable gathering begins with a distinct mood. Explore
-              how Tissora Concepts shapes light, space, and hospitality around
-              your celebration.
+              Every celebration has a story. Explore how TISSORA EVENTS brings
+              luxury weddings, destination celebrations, social parties, and
+              corporate gatherings to life.
             </p>
 
             <div className="mt-6">

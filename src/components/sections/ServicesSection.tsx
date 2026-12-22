@@ -67,10 +67,14 @@ export function ServicesSection() {
         );
       }
 
+      const total = CORE_SERVICES.length;
+      const step = 0.7 / total;
+      const halfDur = Math.min(0.09, step * 0.88);
+
       CORE_SERVICES.forEach((_, idx) => {
         const card = cardRefs.current[idx];
         if (!card) return;
-        const startAt = 0.02 + idx * 0.135;
+        const startAt = 0.03 + idx * step;
 
         tl.fromTo(
           card,
@@ -79,7 +83,7 @@ export function ServicesSection() {
             yPercent: 0,
             opacity: 1,
             scale: 1,
-            duration: 0.11,
+            duration: halfDur,
             ease: "power2.out",
           },
           startAt
@@ -89,10 +93,10 @@ export function ServicesSection() {
             yPercent: -95,
             opacity: 0,
             scale: 0.96,
-            duration: 0.11,
+            duration: halfDur,
             ease: "power2.in",
           },
-          startAt + 0.11
+          startAt + halfDur
         );
       });
 
@@ -128,15 +132,15 @@ export function ServicesSection() {
           </div>
 
           <h2 className="font-[family-name:var(--font-sans)] text-3xl font-medium leading-[1.1] tracking-tight text-white">
-            Thoughtful craft.
+            Seven services.
             <span className="text-gold-metallic mt-0.5 block font-[family-name:var(--font-serif)] italic font-semibold tracking-normal">
-              Across every discipline.
+              Concept to execution.
             </span>
           </h2>
 
           <p className="mt-3 text-xs leading-relaxed text-[#c7c4bc]">
-            Swipe horizontally to explore our six core services—designed for
-            creative poise, personal detail, and seamless execution.
+            Swipe horizontally to explore the complete event journey—from first
+            creative concept to final execution.
           </p>
         </div>
 
@@ -216,9 +220,9 @@ export function ServicesSection() {
             className="pointer-events-none absolute left-1/2 top-1/2 z-20 w-full max-w-3xl -translate-x-1/2 -translate-y-1/2 px-6 text-center"
           >
             <h2 className="font-[family-name:var(--font-sans)] text-3xl font-medium leading-[1.12] tracking-[-0.025em] text-white/90 sm:text-5xl lg:text-[3.5rem]">
-              Six disciplines.
+              Seven services.
               <span className="text-gold-metallic mt-1 block font-[family-name:var(--font-serif)] italic font-semibold tracking-normal">
-                Crafted with quiet precision.
+                From concept to execution.
               </span>
             </h2>
           </div>

@@ -325,7 +325,7 @@ export function HeroSection() {
       {/* Crisp Full-Bleed Canvas Background */}
       <canvas
         ref={canvasRef}
-        aria-label="Tissora Concepts event production and celebration showcase"
+        aria-label="TISSORA EVENTS luxury wedding planning and event production showcase"
         className="absolute inset-0 h-full w-full"
       />
 

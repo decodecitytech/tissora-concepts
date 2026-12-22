@@ -11,12 +11,13 @@ export interface CoreServiceItem {
   description: string;
   image: string;
   iconName:
-    | "clapperboard"
+    | "calendar-heart"
     | "flower2"
-    | "utensils-crossed"
-    | "briefcase"
-    | "home"
-    | "party-popper";
+    | "clapperboard"
+    | "globe"
+    | "hammer"
+    | "music"
+    | "concierge-bell";
 }
 
 export interface HeroScene {
@@ -51,6 +52,19 @@ export interface ValueProp {
   iconName: "compass" | "layers" | "award";
 }
 
+export interface FounderMember {
+  id: string;
+  name: string;
+  role: string;
+  initials: string;
+  focus: string;
+}
+
+export interface CoreValueItem {
+  number: string;
+  title: string;
+}
+
 export interface SignatureExperience {
   id: string;
   title: string;
@@ -67,234 +81,285 @@ export interface GalleryItem {
   image: string;
 }
 
-export interface TestimonialItem {
-  id: string;
-  quote: string;
-  author: string;
-  role: string;
-  eventTag: string;
-}
+export const BRAND_PROFILE = {
+  name: "TISSORA EVENTS",
+  category: "Luxury Wedding & Event Management",
+  established: "2026",
+  location: "Ahmedabad, Gujarat, India",
+  tagline: "Creating Experiences. Crafting Memories.",
+  altTagline: "Where Imagination Meets Celebration.",
+  philosophy:
+    "Every celebration has a story. We create the experience that brings it to life.",
+  storyQuote:
+    "Our story is just beginning, and every event is another opportunity to create something extraordinary.",
+  mission:
+    "To create exceptional celebrations through innovative concepts, personalised planning, sophisticated design and flawless execution while delivering an extraordinary experience to every client.",
+  vision:
+    "To establish TISSORA EVENTS as a recognised name in the luxury wedding and event industry, known for its distinctive creativity, uncompromising quality and memorable experiences.",
+};
 
 export const NAV_ITEMS: NavItem[] = [
   { label: "Home", href: "#hero" },
-  { label: "About", href: "#about" },
+  { label: "About Us", href: "#about" },
   { label: "Services", href: "#services" },
-  { label: "Events", href: "#events" },
-  { label: "Gallery", href: "#gallery" },
-  { label: "Contact", href: "#contact" },
+  { label: "Our Portfolio", href: "#gallery" },
+  { label: "Our Team", href: "#team" },
+  { label: "Contact Us", href: "#contact" },
 ];
 
 export const HERO_SCENES: HeroScene[] = [
   {
     id: "wedding",
     index: "01",
-    label: "Event Decorations",
-    eyebrow: "Event Decoration & Mandap Design",
-    headlineTop: "Timeless",
-    headlineGold: "Celebrations",
+    label: "Wedding Planning",
+    eyebrow: "Luxury Wedding & Event Management",
+    headlineTop: "Creating",
+    headlineGold: "Experiences.",
     description:
-      "Artistic event decoration, sculpted floral mandaps, and warm twilight lighting designed for unforgettable wedding ceremonies.",
+      "Every celebration has a story. Thoughtful planning, bespoke décor, and seamless execution from Ahmedabad to destination venues.",
     startFrame: 1,
     endFrame: 53,
   },
   {
-    id: "catering",
+    id: "decor",
     index: "02",
-    label: "Catering Services",
-    eyebrow: "Curated Culinary Experiences",
-    headlineTop: "Refined",
-    headlineGold: "Hospitality",
+    label: "Hospitality",
+    eyebrow: "Hospitality & Guest Management",
+    headlineTop: "Crafting",
+    headlineGold: "Memories.",
     description:
-      "Thoughtfully curated catering services, artful presentation, and attentive banquet hospitality for discerning guests.",
+      "Guest welcoming, accommodation coordination, logistics, and gracious hospitality curated for every family and celebration.",
     startFrame: 54,
     endFrame: 107,
   },
   {
-    id: "house",
+    id: "fabrication",
     index: "03",
-    label: "House Inaugurations",
-    eyebrow: "House Inauguration Decoration",
-    headlineTop: "Gracious",
-    headlineGold: "Welcomes",
+    label: "Décor & Design",
+    eyebrow: "Wedding Décor & Custom Structures",
+    headlineTop: "Where Imagination",
+    headlineGold: "Meets Celebration.",
     description:
-      "Warm marigold styling, serene brass lighting, and seamlessly coordinated house inauguration celebrations for your new home.",
+      "Bespoke entrance gates, floral arches, thematic styling, and custom-fabricated installations shaped around your venue.",
     startFrame: 108,
     endFrame: 161,
   },
   {
-    id: "corporate",
+    id: "production",
     index: "04",
-    label: "Corporate Events",
-    eyebrow: "Corporate Event Management",
+    label: "Event Production",
+    eyebrow: "Corporate & Large-Scale Events",
     headlineTop: "Seamless",
-    headlineGold: "Production",
+    headlineGold: "Production.",
     description:
-      "Purpose-built event production, crisp staging, and dependable coordination for executive summits and brand launches.",
+      "Stage execution, sound, lighting, LED installations, and on-site management crafted for corporate celebrations and grand gatherings.",
     startFrame: 162,
     endFrame: 213,
   },
 ];
 
 export const ABOUT_STATS: AboutStat[] = [
-  { value: "150+", label: "Curated Celebrations" },
-  { value: "06", label: "Core Disciplines" },
-  { value: "100%", label: "Tailored Execution" },
+  { value: "2026", label: "Established" },
+  { value: "03", label: "Founders" },
+  { value: "07", label: "Core Services" },
 ];
 
 export const ABOUT_IMAGE_PAIRS: AboutImagePair[] = [
   {
-    id: "bride-groom",
-    theme: "Weddings & Decor",
+    id: "luxury-weddings",
+    theme: "Luxury Weddings",
     primarySrc: "/images/about-arch-main.jpg",
     primaryAlt:
-      "Luxury wedding mandap event decoration with white silk drapery and floral arrangements",
+      "TISSORA EVENTS luxury wedding mandap décor with white drapery and florals",
     secondarySrc: "/images/service-decorations.jpg",
     secondaryAlt:
-      "Minimalist orchid floral arch event decoration by Tissora Concepts",
+      "Bespoke floral arch and thematic wedding décor design",
   },
   {
-    id: "event-hosting",
-    theme: "Culinary & Hosting",
+    id: "hospitality-hosting",
+    theme: "Hospitality",
     primarySrc: "/images/service-catering.jpg",
     primaryAlt:
-      "Curated fine-dining catering services with plated gourmet presentation",
+      "Curated hospitality and dining experience for luxury events",
     secondarySrc: "/images/about-arch-detail.jpg",
     secondaryAlt:
-      "Candlelit luxury table decoration and brushed gold cutlery setting",
+      "Minimalist candlelit table styling with warm metallic gold accents",
   },
   {
-    id: "milestone-spaces",
-    theme: "Private Milestones",
+    id: "structures-events",
+    theme: "Social & Private",
     primarySrc: "/images/service-house.jpg",
     primaryAlt:
-      "Traditional marigold and jasmine house inauguration decoration at entrance",
+      "Custom decorated entrance arch with florals and traditional lamps",
     secondarySrc: "/images/service-birthday.jpg",
     secondaryAlt:
-      "Bespoke lavish birthday party planning and minimalist cake table styling",
+      "Private celebration table styling with white and gold accents",
   },
 ];
 
 export const ABOUT_VALUE_PROPS: ValueProp[] = [
   {
-    title: "Intentional Design",
+    title: "Creativity & Innovation",
     description:
-      "Every venue is thoughtfully planned around guest flow, lighting balance, and cohesive visual poise.",
+      "Personalised concepts, moodboards, and fresh perspectives that turn every idea into an immersive environment.",
     iconName: "compass",
   },
   {
-    title: "Unified Coordination",
+    title: "Seamless Execution",
     description:
-      "Event production, artistic decor, and catering services work in harmony under one dedicated lead.",
+      "Complete coordination across planning, décor, technical production, fabrication, artists, and guest logistics.",
     iconName: "layers",
   },
   {
-    title: "Quiet Reliability",
+    title: "Quality & Transparency",
     description:
-      "Personal attention to every detail ensures calm, punctual delivery from early concept to final farewell.",
+      "A client-centric approach grounded in attention to detail, integrity, and uncompromising standards.",
     iconName: "award",
   },
 ];
 
-export const CORE_SERVICES: CoreServiceItem[] = [
+export const FOUNDERS: FounderMember[] = [
   {
-    id: "production",
-    number: "01",
-    label: "Event Production",
-    tagline: "Planning, Staging & Technical Direction",
-    description:
-      "Creative planning, end-to-end production management, and disciplined coordination for flawless execution.",
-    image: "/images/service-production.jpg",
-    iconName: "clapperboard",
+    id: "dipak-chaturvedi",
+    name: "Dipak Jayesh Chaturvedi",
+    role: "Founder",
+    initials: "DC",
+    focus: "TISSORA EVENTS • Ahmedabad",
   },
   {
-    id: "decorations",
-    number: "02",
-    label: "Event Decorations",
-    tagline: "Artistic Styling & Thematic Concepts",
+    id: "madhav-chandak",
+    name: "Madhav Shivratan Chandak",
+    role: "Founder",
+    initials: "MC",
+    focus: "TISSORA EVENTS • Ahmedabad",
+  },
+  {
+    id: "dhruv-modi",
+    name: "Dhruv Arvindkumar Modi",
+    role: "Founder",
+    initials: "DM",
+    focus: "TISSORA EVENTS • Ahmedabad",
+  },
+];
+
+export const CORE_VALUES: CoreValueItem[] = [
+  { number: "01", title: "Creativity and Innovation" },
+  { number: "02", title: "Attention to Detail" },
+  { number: "03", title: "Quality and Excellence" },
+  { number: "04", title: "Client-Centric Approach" },
+  { number: "05", title: "Integrity and Transparency" },
+  { number: "06", title: "Seamless Execution" },
+];
+
+export const CORE_SERVICES: CoreServiceItem[] = [
+  {
+    id: "wedding-planning",
+    number: "01",
+    label: "Wedding Planning",
+    tagline: "Planning, Scheduling & Coordination",
     description:
-      "Sophisticated event decoration, custom floral installations, and visually balanced environments tailored to your setting.",
+      "Complete wedding planning, event scheduling, coordination, vendor management and customised celebration experiences.",
+    image: "/images/about-arch-main.jpg",
+    iconName: "calendar-heart",
+  },
+  {
+    id: "wedding-decor",
+    number: "02",
+    label: "Wedding Décor & Design",
+    tagline: "Thematic Styling & Venue Transformation",
+    description:
+      "Bespoke décor concepts, thematic styling, moodboards, venue transformation, floral arrangements and immersive environments.",
     image: "/images/service-decorations.jpg",
     iconName: "flower2",
   },
   {
-    id: "catering",
+    id: "event-production",
     number: "03",
-    label: "Catering Services",
-    tagline: "Curated Menus & Gracious Hospitality",
+    label: "Event Production",
+    tagline: "Stage, Sound, Lighting & LED",
     description:
-      "Thoughtfully curated culinary experiences, refined food presentation, and attentive hospitality for every guest.",
-    image: "/images/service-catering.jpg",
-    iconName: "utensils-crossed",
+      "Technical production, stage execution, sound, lighting, LED installations, fabrication coordination and on-site management.",
+    image: "/images/service-production.jpg",
+    iconName: "clapperboard",
   },
   {
-    id: "corporate",
+    id: "destination-weddings",
     number: "04",
-    label: "Corporate Events",
-    tagline: "Conferences, Launches & Galas",
+    label: "Destination Wedding Planning",
+    tagline: "Venues, Logistics & Complete Execution",
     description:
-      "Professional corporate event management for business gatherings, executive summits, product launches, and celebrations.",
-    image: "/images/service-corporate.jpg",
-    iconName: "briefcase",
+      "Destination selection, venue coordination, guest logistics, hospitality, event planning and complete wedding execution.",
+    image: "/images/gallery-mandap-wide.webp",
+    iconName: "globe",
   },
   {
-    id: "inaugurations",
+    id: "fabrication",
     number: "05",
-    label: "House Inaugurations",
-    tagline: "Welcoming Spaces & Ceremonial Styling",
+    label: "Fabrication & Custom Structures",
+    tagline: "Gates, Arches & CNC Installations",
     description:
-      "Beautifully coordinated house inauguration decoration and welcoming celebrations crafted for intimate family milestones.",
+      "Bespoke entrance gates, arches, stage structures, CNC elements, customised installations and creative event structures.",
     image: "/images/service-house.jpg",
-    iconName: "home",
+    iconName: "hammer",
   },
   {
-    id: "birthdays",
+    id: "entertainment",
     number: "06",
-    label: "Lavish Birthday Parties",
-    tagline: "Personalized Concepts & Celebration Design",
+    label: "Artist & Entertainment Management",
+    tagline: "Performances, DJs & Live Acts",
     description:
-      "Personalized birthday party planning, custom thematic decor, and memorable celebrations for milestone years.",
-    image: "/images/service-birthday.jpg",
-    iconName: "party-popper",
+      "Artist bookings, celebrity performances, DJs, live entertainment and curated event experiences.",
+    image: "/images/service-corporate.jpg",
+    iconName: "music",
+  },
+  {
+    id: "hospitality",
+    number: "07",
+    label: "Hospitality & Guest Management",
+    tagline: "Welcoming, Stays & Transportation",
+    description:
+      "Guest welcoming, accommodation coordination, transportation, guest assistance and hospitality management.",
+    image: "/images/service-catering.jpg",
+    iconName: "concierge-bell",
   },
 ];
 
-// Distinct from Core Services — curated atmospheres for "Find your way in"
 export const SIGNATURE_EXPERIENCES: SignatureExperience[] = [
   {
-    id: "royal-weddings",
-    title: "Bespoke Weddings",
-    caption: "Architectural Mandaps & Evening Vows",
+    id: "luxury-weddings",
+    title: "Luxury Weddings",
+    caption: "Bespoke Concepts & Complete Wedding Execution",
     image: "/images/about-arch-main.jpg",
   },
   {
-    id: "floral-ateliers",
-    title: "Thematic Styling",
-    caption: "Sculpted Florals & Custom Environments",
+    id: "destination-weddings",
+    title: "Destination Weddings",
+    caption: "Venue Selection & Seamless Guest Logistics",
     image: "/images/service-decorations.jpg",
   },
   {
-    id: "culinary-soirees",
-    title: "Culinary Dining",
-    caption: "Curated Menus & Gracious Table Service",
-    image: "/images/service-catering.jpg",
+    id: "social-events",
+    title: "Social Events",
+    caption: "Private Parties & Curated Celebrations",
+    image: "/images/service-birthday.jpg",
   },
   {
-    id: "executive-summits",
-    title: "Executive Summits",
-    caption: "Brand Launches & Business Gatherings",
+    id: "corporate-events",
+    title: "Corporate Events",
+    caption: "Grand Celebrations & Stage Production",
     image: "/images/service-corporate.jpg",
   },
   {
-    id: "griha-pravesh",
-    title: "Home Welcomes",
-    caption: "Sacred Thresholds & Warm Hospitality",
+    id: "custom-structures",
+    title: "Custom Structures",
+    caption: "Entrance Gates, Arches & CNC Elements",
     image: "/images/service-house.jpg",
   },
   {
-    id: "milestone-galas",
-    title: "Private Milestones",
-    caption: "Lavish Birthday Soirées & Table Art",
-    image: "/images/service-birthday.jpg",
+    id: "guest-hospitality",
+    title: "Guest Hospitality",
+    caption: "Warm Welcomes & Dedicated Assistance",
+    image: "/images/service-catering.jpg",
   },
 ];
 
@@ -302,8 +367,8 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: "gal-1",
     index: "01",
-    title: "Twilight Courtyard Mandap",
-    location: "Wedding Decoration",
+    title: "Twilight Mandap Sanctuary",
+    location: "Wedding Décor & Design",
     category: "Weddings",
     image: "/images/gallery-mandap-wide.webp",
   },
@@ -311,7 +376,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     id: "gal-2",
     index: "02",
     title: "Ivory Orchid Installation",
-    location: "Floral Styling",
+    location: "Floral Concepts",
     category: "Weddings",
     image: "/images/service-decorations.jpg",
   },
@@ -319,14 +384,14 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     id: "gal-3",
     index: "03",
     title: "Evening Reception Pavilion",
-    location: "Catering Services",
+    location: "Hospitality & Guest Management",
     category: "Hospitality",
     image: "/images/gallery-catering-wide.webp",
   },
   {
     id: "gal-4",
     index: "04",
-    title: "Architectural Stage Lighting",
+    title: "Stage & Lighting Architecture",
     location: "Event Production",
     category: "Corporate",
     image: "/images/service-production.jpg",
@@ -334,60 +399,33 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: "gal-5",
     index: "05",
-    title: "Griha Pravesh Residence Decor",
-    location: "House Inauguration",
+    title: "Custom Entrance & Lighting",
+    location: "Fabrication & Structures",
     category: "Hospitality",
     image: "/images/gallery-house-wide.webp",
   },
   {
     id: "gal-6",
     index: "06",
-    title: "Annual Leadership Summit",
-    location: "Corporate Event",
+    title: "Large-Scale Corporate Stage",
+    location: "Corporate Events",
     category: "Corporate",
     image: "/images/gallery-corporate-wide.webp",
   },
   {
     id: "gal-7",
     index: "07",
-    title: "Candlelit Tasting Setting",
-    location: "Private Dining",
+    title: "Curated Table Styling",
+    location: "Social & Private Events",
     category: "Hospitality",
     image: "/images/about-arch-detail.jpg",
   },
   {
     id: "gal-8",
     index: "08",
-    title: "Milestone Birthday Table",
-    location: "Birthday Planning",
+    title: "Private Celebration Table",
+    location: "Milestone Gatherings",
     category: "Weddings",
     image: "/images/service-birthday.jpg",
-  },
-];
-
-export const TESTIMONIALS: TestimonialItem[] = [
-  {
-    id: "t-1",
-    quote:
-      "Tissora Concepts handled our wedding decoration and catering with remarkable calm. Every floral arch felt considered, and our guests still mention the warmth of the evening hospitality.",
-    author: "Ananya & Rohan Kapoor",
-    role: "Private Wedding",
-    eventTag: "Event Decorations & Catering",
-  },
-  {
-    id: "t-2",
-    quote:
-      "From stage lighting to keynote timing, their corporate event management team kept our annual summit composed and seamless from opening remarks to closing dinner.",
-    author: "Vikramaditya Nair",
-    role: "VP Brand Experience",
-    eventTag: "Corporate Events & Production",
-  },
-  {
-    id: "t-3",
-    quote:
-      "Our house inauguration felt warm, welcoming, and completely unhurried. They balanced traditional marigold decoration with understated elegance throughout our new home.",
-    author: "Meera & Siddharth Rao",
-    role: "Home Inauguration",
-    eventTag: "House Inaugurations",
   },
 ];

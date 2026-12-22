@@ -18,18 +18,20 @@ const cormorant = Cormorant_Garamond({
 
 export const metadata: Metadata = {
   title:
-    "Tissora Concepts | Premium Event Management, Production & Celebrations",
+    "TISSORA EVENTS | Luxury Wedding & Event Management, Ahmedabad",
   description:
-    "Tissora Concepts offers premium event management, bespoke event production, artistic event decoration, catering services, corporate event management, house inauguration decoration, and personalized birthday party planning.",
+    "TISSORA EVENTS is a luxury wedding planning, event design, and production company based in Ahmedabad, Gujarat. Creating experiences and crafting memories across destination weddings, décor, production, fabrication, entertainment, and hospitality.",
   keywords: [
-    "Premium Event Management",
-    "Event Production",
-    "Event Decoration",
-    "Corporate Event Management",
-    "Birthday Party Planning",
-    "House Inauguration Decoration",
-    "Catering Services",
-    "Tissora Concepts",
+    "TISSORA EVENTS",
+    "Luxury Wedding Management Ahmedabad",
+    "Wedding Planning Ahmedabad",
+    "Wedding Decor and Design",
+    "Destination Wedding Planning",
+    "Event Production Gujarat",
+    "Fabrication and Custom Structures",
+    "Artist and Entertainment Management",
+    "Hospitality and Guest Management",
+    "Corporate Events Ahmedabad",
   ],
 };
 

@@ -153,7 +153,7 @@ export function GallerySection() {
             <div className="mb-4 flex items-center gap-3.5">
               <span className="bg-gold-metallic h-6 w-[2px]" />
               <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-white">
-                03 / Event Portfolio
+                03 / Our Portfolio
               </span>
             </div>
             <h2 className="font-[family-name:var(--font-serif)] text-4xl font-medium tracking-tight text-white sm:text-5xl lg:text-6xl">

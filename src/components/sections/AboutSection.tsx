@@ -56,7 +56,7 @@ export function AboutSection() {
           </div>
 
           <p className="hidden text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#111215]/55 md:block">
-            Event Production &bull; Decoration &bull; Hospitality
+            Ahmedabad, Gujarat, India &bull; Est. 2026
           </p>
         </motion.div>
 
@@ -75,19 +75,24 @@ export function AboutSection() {
             </p>
 
             <h2 className="font-[family-name:var(--font-sans)] text-5xl font-extrabold leading-[1.01] tracking-[-0.035em] text-[#111215] sm:text-6xl xl:text-[4.3rem]">
-              Thoughtful
+              Luxury
               <span className="text-gold-metallic block font-[family-name:var(--font-serif)] font-semibold italic tracking-normal">
-                Design.
+                Wedding &amp;
               </span>
-              Celebration.
+              Event Design.
             </h2>
 
-            <p className="mt-6 max-w-[420px] text-[15px] leading-[1.62] text-[#111215]/75">
-              Tissora Concepts is a dedicated event management and experience
-              production studio. Whether coordinating an intimate house
-              inauguration, a lavish birthday, or an executive summit, we bring
-              creative clarity, tailored decor, and dependable delivery to every
-              occasion.
+            <p className="mt-6 max-w-[440px] text-[15px] leading-[1.64] text-[#111215]/75">
+              TISSORA EVENTS is a luxury event planning, design and production
+              company based in Ahmedabad, Gujarat. From intimate gatherings to
+              grand destination weddings and corporate celebrations, we combine
+              creativity, precision, and attention to detail to transform ideas
+              into immersive experiences.
+            </p>
+
+            <p className="mt-4 max-w-[440px] font-[family-name:var(--font-serif)] text-lg italic leading-snug text-[#111215]/85">
+              &ldquo;Every celebration has a story. We create the experience
+              that brings it to life.&rdquo;
             </p>
 
             <div className="my-7 h-[1.5px] w-8 bg-[#cdad46]" />
@@ -119,10 +124,10 @@ export function AboutSection() {
               </span>
               <span className="shrink-0">
                 <span className="block text-[10px] font-bold uppercase tracking-[0.16em] text-[#cdad46]">
-                  Discover Our Approach
+                  Explore Our Services
                 </span>
                 <span className="block text-sm font-semibold text-[#111215]">
-                  Six Specialized Services
+                  Seven Specialized Services
                 </span>
               </span>
               <span className="h-px flex-1 bg-[#111215]/15 transition-colors duration-300 group-hover:bg-[#cdad46]" />

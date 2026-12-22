@@ -30,12 +30,12 @@ export function Navbar() {
       >
         <a
           href="#hero"
-          aria-label="Tissora Concepts Home"
+          aria-label="TISSORA EVENTS Home"
           className="relative flex items-center focus:outline-none"
         >
           <img
             src="/images/tissora-logo.png"
-            alt="Tissora Concepts"
+            alt="TISSORA EVENTS"
             className={`w-auto object-contain transition-all duration-500 ${
               scrolled ? "h-7 sm:h-8" : "h-9 sm:h-10"
             }`}
