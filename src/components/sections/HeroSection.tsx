@@ -11,9 +11,11 @@ import {
   fetchHeroFrameBlob,
 } from "@/lib/heroFrameStore";
 
-// Balanced decoded ImageBitmap window (~40 frames max in GPU/RAM; zero 1.8GB bloat)
-const WINDOW_BEHIND = 16;
-const WINDOW_AHEAD = 24;
+// Balanced decoded ImageBitmap windows (full 1920x1080 on all devices; tighter window on mobile)
+const DESKTOP_WINDOW_BEHIND = 16;
+const DESKTOP_WINDOW_AHEAD = 24;
+const MOBILE_WINDOW_BEHIND = 4;
+const MOBILE_WINDOW_AHEAD = 6;
 const IDLE_SWITCH_MS = 3800;
 
 function getSceneIndex(frameNumber: number): number {
@@ -51,7 +53,14 @@ export function HeroSection() {
     if (!ctx) return;
 
     let isCancelled = false;
+    rafIdRef.current = null;
+    lastDrawnFrameRef.current = -1;
+    loadingRef.current.clear();
     lastActivityRef.current = performance.now();
+    const isMobile = window.innerWidth < 768;
+    const windowBehind = isMobile ? MOBILE_WINDOW_BEHIND : DESKTOP_WINDOW_BEHIND;
+    const windowAhead = isMobile ? MOBILE_WINDOW_AHEAD : DESKTOP_WINDOW_AHEAD;
+    const scrollRunway = isMobile ? "+=2000" : "+=3000";
 
     const updateProgressBars = (frameNumber: number) => {
       const sceneIdx = getSceneIndex(frameNumber);
@@ -103,10 +112,17 @@ export function HeroSection() {
 
       if (!bitmap) return false;
 
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const rect = canvas.getBoundingClientRect();
-      const targetWidth = Math.max(1, Math.round(rect.width * dpr));
-      const targetHeight = Math.max(1, Math.round(rect.height * dpr));
+      const rawWidth = Math.max(1, rect.width * dpr);
+      const rawHeight = Math.max(1, rect.height * dpr);
+      const capRatio = Math.min(
+        1,
+        bitmap.width / rawWidth,
+        bitmap.height / rawHeight
+      );
+      const targetWidth = Math.max(1, Math.round(rawWidth * capRatio));
+      const targetHeight = Math.max(1, Math.round(rawHeight * capRatio));
 
       if (canvas.width !== targetWidth || canvas.height !== targetHeight) {
         canvas.width = targetWidth;
@@ -123,14 +139,14 @@ export function HeroSection() {
       const offsetY = (targetHeight - drawHeight) / 2;
 
       ctx.imageSmoothingEnabled = true;
-      ctx.imageSmoothingQuality = "medium";
+      ctx.imageSmoothingQuality = "high";
       ctx.drawImage(bitmap, offsetX, offsetY, drawWidth, drawHeight);
       return true;
     };
 
     const evictOutsideWindow = (centerIdx: number) => {
-      const minKeep = Math.max(0, centerIdx - WINDOW_BEHIND);
-      const maxKeep = Math.min(TOTAL_HERO_FRAMES - 1, centerIdx + WINDOW_AHEAD);
+      const minKeep = Math.max(0, centerIdx - windowBehind);
+      const maxKeep = Math.min(TOTAL_HERO_FRAMES - 1, centerIdx + windowAhead);
 
       for (const [idx, bmp] of bitmapsRef.current.entries()) {
         const isSceneStart = HERO_SCENES.some((s) => s.startFrame - 1 === idx);
@@ -157,6 +173,7 @@ export function HeroSection() {
         const blob = await fetchHeroFrameBlob(idx);
         if (!blob || isCancelled) return;
 
+        // Decode at full 1920x1080 on all devices for smooth, crisp pixels (window size caps mobile VRAM)
         const bitmap = await createImageBitmap(blob);
         if (isCancelled) {
           bitmap.close();
@@ -164,10 +181,12 @@ export function HeroSection() {
         }
 
         const center = Math.round(displayedFrameRef.current);
-        if (
-          !keepPinned &&
-          (idx < center - WINDOW_BEHIND - 6 || idx > center + WINDOW_AHEAD + 6)
-        ) {
+        const target = Math.round(targetFrameRef.current);
+        const nearCenter =
+          idx >= center - windowBehind - 4 && idx <= center + windowAhead + 4;
+        const nearTarget =
+          idx >= target - windowBehind - 4 && idx <= target + windowAhead + 4;
+        if (!keepPinned && !nearCenter && !nearTarget) {
           bitmap.close();
           return;
         }
@@ -186,12 +205,12 @@ export function HeroSection() {
 
     const updateWindow = (centerIdx: number) => {
       evictOutsideWindow(centerIdx);
-      const minIdx = Math.max(0, centerIdx - WINDOW_BEHIND);
-      const maxIdx = Math.min(TOTAL_HERO_FRAMES - 1, centerIdx + WINDOW_AHEAD);
+      const minIdx = Math.max(0, centerIdx - windowBehind);
+      const maxIdx = Math.min(TOTAL_HERO_FRAMES - 1, centerIdx + windowAhead);
       void ensureFrame(centerIdx);
       for (
         let offset = 1;
-        offset <= Math.max(WINDOW_BEHIND, WINDOW_AHEAD);
+        offset <= Math.max(windowBehind, windowAhead);
         offset++
       ) {
         if (centerIdx + offset <= maxIdx) void ensureFrame(centerIdx + offset);
@@ -203,17 +222,21 @@ export function HeroSection() {
       rafIdRef.current = null;
       if (isCancelled) return;
 
-      const diff = targetFrameRef.current - displayedFrameRef.current;
+      const target = targetFrameRef.current;
+      const diff = target - displayedFrameRef.current;
       if (Math.abs(diff) < 0.08) {
-        displayedFrameRef.current = targetFrameRef.current;
+        displayedFrameRef.current = target;
       } else {
-        displayedFrameRef.current += diff * 0.24;
+        const lerp = Math.abs(diff) > 20 ? 0.36 : 0.24;
+        displayedFrameRef.current += diff * lerp;
         rafIdRef.current = requestAnimationFrame(tickAnimation);
       }
 
       const rounded = Math.round(displayedFrameRef.current);
       if (rounded !== lastDrawnFrameRef.current) {
-        updateWindow(rounded);
+        // Prioritize decoding the destination window on large jumps instead of thrashing skipped frames
+        const windowCenter = Math.abs(diff) > 8 ? Math.round(target) : rounded;
+        updateWindow(windowCenter);
         updateProgressBars(rounded + 1);
         if (drawFrame(rounded)) {
           lastDrawnFrameRef.current = rounded;
@@ -226,6 +249,10 @@ export function HeroSection() {
       targetFrameRef.current = clamped;
 
       if (immediate) {
+        if (rafIdRef.current !== null) {
+          cancelAnimationFrame(rafIdRef.current);
+          rafIdRef.current = null;
+        }
         displayedFrameRef.current = clamped;
         updateWindow(clamped);
         updateProgressBars(clamped + 1);
@@ -273,28 +300,24 @@ export function HeroSection() {
       drawFrame(Math.round(displayedFrameRef.current));
     };
     window.addEventListener("resize", onResize, { passive: true });
+    window.addEventListener("scroll", markUserScroll, { passive: true });
     window.addEventListener("wheel", markUserScroll, { passive: true });
     window.addEventListener("touchstart", markUserScroll, { passive: true });
 
     gsap.registerPlugin(ScrollTrigger);
-    const playhead = { frame: 0 };
 
     const gsapCtx = gsap.context(() => {
-      gsap.to(playhead, {
-        frame: TOTAL_HERO_FRAMES - 1,
-        ease: "none",
-        scrollTrigger: {
-          trigger: section,
-          start: "top top",
-          end: "+=3000",
-          pin: true,
-          scrub: true,
-          anticipatePin: 1,
-          onUpdate: (self) => {
-            heroProgressRef.current = self.progress;
-            lastActivityRef.current = performance.now();
-            setTargetFrame(playhead.frame);
-          },
+      ScrollTrigger.create({
+        trigger: section,
+        start: "top top",
+        end: scrollRunway,
+        pin: true,
+        scrub: true,
+        anticipatePin: 1,
+        onUpdate: (self) => {
+          heroProgressRef.current = self.progress;
+          lastActivityRef.current = performance.now();
+          setTargetFrame(self.progress * (TOTAL_HERO_FRAMES - 1));
         },
       });
     }, section);
@@ -304,8 +327,10 @@ export function HeroSection() {
       clearInterval(idleInterval);
       if (rafIdRef.current !== null) {
         cancelAnimationFrame(rafIdRef.current);
+        rafIdRef.current = null;
       }
       window.removeEventListener("resize", onResize);
+      window.removeEventListener("scroll", markUserScroll);
       window.removeEventListener("wheel", markUserScroll);
       window.removeEventListener("touchstart", markUserScroll);
       gsapCtx.revert();
@@ -337,15 +362,15 @@ export function HeroSection() {
 
       {/* Clean Swiss Editorial Content */}
       <div className="relative z-10 mx-auto flex h-full max-w-7xl flex-col justify-end px-4 pb-5 pt-20 sm:px-6 sm:pb-8 sm:pt-24 lg:px-10 lg:pb-10">
-        {/* Compact Frosted Glass Card — Ultra-Compact on Mobile so Background Stays Open; Preserved on Desktop */}
-        <div className="mb-3 max-w-[330px] rounded-xl border border-white/15 bg-[#111215]/32 p-3.5 shadow-[0_16px_44px_rgba(0,0,0,0.35)] backdrop-blur-md sm:mb-6 sm:max-w-[410px] sm:rounded-2xl sm:bg-[#111215]/38 sm:p-6">
+        {/* Compact Frosted Glass Card — Lighter Mobile Surface (avoids per-frame canvas blur jank); Preserved on Desktop */}
+        <div className="mb-3 max-w-[330px] rounded-xl border border-white/15 bg-[#111215]/72 p-3.5 shadow-[0_16px_44px_rgba(0,0,0,0.35)] sm:mb-6 sm:max-w-[410px] sm:rounded-2xl sm:bg-[#111215]/38 sm:p-6 sm:backdrop-blur-md">
           <AnimatePresence mode="wait">
             <motion.div
               key={activeScene.id}
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.3, ease: "easeOut" }}
+              transition={{ duration: 0.16, ease: "easeOut" }}
             >
               <div className="mb-1.5 flex items-center gap-2 sm:mb-2.5">
                 <span className="font-mono text-[10px] font-semibold text-[#edd37e] sm:text-[11px]">

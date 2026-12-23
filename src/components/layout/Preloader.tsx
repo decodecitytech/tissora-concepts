@@ -29,7 +29,8 @@ export function Preloader() {
 
     let completed = 0;
     let nextIdx = 0;
-    const concurrency = 10;
+    const isMobile = window.innerWidth < 768;
+    const concurrency = isMobile ? 4 : 10;
 
     const preloadNext = async () => {
       while (!cancelled && nextIdx < TOTAL_HERO_FRAMES) {

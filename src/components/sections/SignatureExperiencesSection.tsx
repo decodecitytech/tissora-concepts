@@ -72,6 +72,8 @@ export function SignatureExperiencesSection() {
       <img
         src={item.image}
         alt={item.title}
+        loading="lazy"
+        decoding="async"
         className="h-full w-full object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.19,0.91,0.36,0.99)] group-hover:scale-105"
       />
 

@@ -54,7 +54,10 @@ export function GallerySection() {
 
     gsap.registerPlugin(ScrollTrigger);
 
-    const ctx = gsap.context(() => {
+    const mm = gsap.matchMedia();
+
+    // Opposing horizontal scroll scrub only on desktop/tablet (>= 768px) to avoid mobile repaint jank
+    mm.add("(min-width: 768px)", () => {
       gsap.fromTo(
         topRow,
         { xPercent: 0 },
@@ -84,9 +87,9 @@ export function GallerySection() {
           },
         }
       );
-    }, section);
+    });
 
-    return () => ctx.revert();
+    return () => mm.revert();
   }, [activeCategory]);
 
   useEffect(() => {
@@ -117,6 +120,8 @@ export function GallerySection() {
         <img
           src={item.image}
           alt={item.title}
+          loading="lazy"
+          decoding="async"
           className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
         />
         <span className="absolute right-3.5 top-3.5 flex h-8 w-8 items-center justify-center rounded-full border border-white/25 bg-[#111215]/75 text-[#edd37e] opacity-0 backdrop-blur-md transition-opacity duration-300 group-hover:opacity-100">
@@ -194,14 +199,14 @@ export function GallerySection() {
         <div className="mt-12 space-y-10">
           <div
             ref={topRowRef}
-            className="flex gap-6 pl-6 will-change-transform lg:pl-12"
+            className="flex snap-x snap-mandatory gap-5 overflow-x-auto px-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:snap-none md:overflow-visible md:gap-6 md:pl-12 md:pr-0 md:will-change-transform"
           >
             {topRowItems.map((item, idx) => renderCard(item, idx))}
           </div>
 
           <div
             ref={bottomRowRef}
-            className="flex gap-6 pl-6 will-change-transform lg:pl-12"
+            className="flex snap-x snap-mandatory gap-5 overflow-x-auto px-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:snap-none md:overflow-visible md:gap-6 md:pl-12 md:pr-0 md:will-change-transform"
           >
             {bottomRowItems.map((item, idx) => renderCard(item, idx + 4))}
           </div>

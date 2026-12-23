@@ -76,6 +76,8 @@ export function TeamSection() {
                 <img
                   src={founder.image}
                   alt={`${founder.name} — ${founder.role}, ${BRAND_PROFILE.name}`}
+                  loading="lazy"
+                  decoding="async"
                   className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                 />
                 <div

@@ -159,6 +159,8 @@ export function ServicesSection() {
                 <img
                   src={service.image}
                   alt={service.label}
+                  loading="lazy"
+                  decoding="async"
                   className="h-full w-full object-cover"
                 />
                 <div
@@ -270,6 +272,8 @@ export function ServicesSection() {
                     <img
                       src={service.image}
                       alt={service.label}
+                      loading="lazy"
+                      decoding="async"
                       className="h-full w-full object-cover"
                     />
 

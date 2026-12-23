@@ -150,6 +150,8 @@ export function AboutSection() {
                     key={activePair.primarySrc}
                     src={activePair.primarySrc}
                     alt={activePair.primaryAlt}
+                    loading="lazy"
+                    decoding="async"
                     initial={{ opacity: 0, scale: 1.03 }}
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0 }}
@@ -166,6 +168,8 @@ export function AboutSection() {
                     key={activePair.secondarySrc}
                     src={activePair.secondarySrc}
                     alt={activePair.secondaryAlt}
+                    loading="lazy"
+                    decoding="async"
                     initial={{ opacity: 0, scale: 1.03 }}
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0 }}

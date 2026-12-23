@@ -27,7 +27,10 @@ export function ContactSection() {
 
     gsap.registerPlugin(ScrollTrigger);
 
-    const ctx = gsap.context(() => {
+    const mm = gsap.matchMedia();
+
+    // Continuous background zoom only on desktop/tablet (>= 768px) to eliminate mobile scroll jank
+    mm.add("(min-width: 768px)", () => {
       if (bgImgRef.current) {
         gsap.fromTo(
           bgImgRef.current,
@@ -81,9 +84,9 @@ export function ContactSection() {
           }
         );
       }
-    }, section);
+    });
 
-    return () => ctx.revert();
+    return () => mm.revert();
   }, []);
 
   const toggleService = (label: string) => {
@@ -113,6 +116,8 @@ export function ContactSection() {
           ref={bgImgRef}
           src="/images/contact-bg.jpg"
           alt=""
+          loading="lazy"
+          decoding="async"
           aria-hidden="true"
           className="h-full w-full object-cover will-change-transform"
         />
@@ -200,7 +205,7 @@ export function ContactSection() {
           {/* Right Column: Scroll-Reveal Frosted Form Over Sticky Image */}
           <div
             ref={formCardRef}
-            className="rounded-2xl border border-white/15 bg-[#111215]/75 p-7 shadow-[0_32px_80px_rgba(0,0,0,0.65)] backdrop-blur-xl sm:p-10 lg:col-span-7"
+            className="transform-gpu rounded-2xl border border-white/15 bg-[#111215]/86 p-7 shadow-[0_32px_80px_rgba(0,0,0,0.65)] backdrop-blur-sm will-change-transform sm:p-10 md:bg-[#111215]/75 md:backdrop-blur-md lg:col-span-7"
           >
             {submitted ? (
               <div className="flex min-h-[360px] flex-col items-center justify-center text-center">
