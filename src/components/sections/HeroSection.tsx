@@ -17,6 +17,8 @@ const DESKTOP_WINDOW_AHEAD = 24;
 const MOBILE_WINDOW_BEHIND = 4;
 const MOBILE_WINDOW_AHEAD = 6;
 const IDLE_SWITCH_MS = 3800;
+const FILM_GRAIN_URI =
+  "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")";
 
 function getSceneIndex(frameNumber: number): number {
   const idx = HERO_SCENES.findIndex(
@@ -347,17 +349,48 @@ export function HeroSection() {
       ref={sectionRef}
       className="relative h-screen w-full overflow-hidden bg-[#111215]"
     >
-      {/* Crisp Full-Bleed Canvas Background */}
+      {/* Full-Bleed Canvas Background with Whisper-Light Optical Smoothing & Luxury Grade */}
       <canvas
         ref={canvasRef}
         aria-label="TISSORA EVENTS luxury wedding planning and event production showcase"
-        className="absolute inset-0 h-full w-full"
+        className="absolute inset-0 h-full w-full scale-[1.015] transform-gpu brightness-[0.94] contrast-[1.04] saturate-[0.9] blur-[0.5px]"
       />
 
-      {/* Light Bottom Edge Scrim Only — Keeps Background Vivid */}
+      {/* Unified Warm Luxury Color-Grade Wash (melds all 4 clips into one cohesive film tone) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-black/20"
+        className="pointer-events-none absolute inset-0 mix-blend-soft-light"
+        style={{
+          background:
+            "radial-gradient(ellipse 85% 75% at 50% 42%, rgba(237,211,126,0.22) 0%, rgba(205,173,70,0.08) 45%, rgba(17,18,21,0.55) 100%)",
+        }}
+      />
+
+      {/* Soft Cinematic Radial Vignette (keeps center vivid, softens edge artifacts & corner mark) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(ellipse 82% 76% at 50% 48%, transparent 38%, rgba(17,18,21,0.58) 100%), radial-gradient(circle at 100% 100%, rgba(17,18,21,0.6) 0%, transparent 18%)",
+        }}
+      />
+
+      {/* Top & Bottom Edge Scrims (navbar legibility at scrollY=0 + grounded scene tabs) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#111215]/60 via-transparent to-[#111215]/74"
+      />
+
+      {/* Subtle 35mm Film Grain Overlay (masks compression grit & color banding; zero animation cost) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-[0.045] mix-blend-overlay"
+        style={{
+          backgroundImage: FILM_GRAIN_URI,
+          backgroundRepeat: "repeat",
+          backgroundSize: "160px 160px",
+        }}
       />
 
       {/* Clean Swiss Editorial Content */}
