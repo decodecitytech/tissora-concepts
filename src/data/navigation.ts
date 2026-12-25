@@ -30,6 +30,8 @@ export interface HeroScene {
   description: string;
   startFrame: number;
   endFrame: number;
+  mobileStartFrame: number;
+  mobileEndFrame: number;
 }
 
 export interface AboutStat {
@@ -58,7 +60,8 @@ export interface FounderMember {
   role: string;
   initials: string;
   image: string;
-  focus: string;
+  imagePosition?: string;
+  qualification: string;
 }
 
 export interface CoreValueItem {
@@ -120,6 +123,8 @@ export const HERO_SCENES: HeroScene[] = [
       "Every celebration has a story. Thoughtful planning, bespoke décor, and seamless execution from Ahmedabad to destination venues.",
     startFrame: 1,
     endFrame: 53,
+    mobileStartFrame: 1,
+    mobileEndFrame: 74,
   },
   {
     id: "decor",
@@ -132,6 +137,8 @@ export const HERO_SCENES: HeroScene[] = [
       "Guest welcoming, accommodation coordination, logistics, and gracious hospitality curated for every family and celebration.",
     startFrame: 54,
     endFrame: 107,
+    mobileStartFrame: 75,
+    mobileEndFrame: 96,
   },
   {
     id: "fabrication",
@@ -144,6 +151,8 @@ export const HERO_SCENES: HeroScene[] = [
       "Bespoke entrance gates, floral arches, thematic styling, and custom-fabricated installations shaped around your venue.",
     startFrame: 108,
     endFrame: 161,
+    mobileStartFrame: 97,
+    mobileEndFrame: 135,
   },
   {
     id: "production",
@@ -156,6 +165,8 @@ export const HERO_SCENES: HeroScene[] = [
       "Stage execution, sound, lighting, LED installations, and on-site management crafted for corporate celebrations and grand gatherings.",
     startFrame: 162,
     endFrame: 213,
+    mobileStartFrame: 136,
+    mobileEndFrame: 160,
   },
 ];
 
@@ -225,24 +236,27 @@ export const FOUNDERS: FounderMember[] = [
     name: "Dipak Jayesh Chaturvedi",
     role: "Founder",
     initials: "DC",
-    image: "/images/founder-1.jpg",
-    focus: "TISSORA EVENTS • Ahmedabad",
+    image: "/images/deepak.jpeg",
+    imagePosition: "50% 62%",
+    qualification: "MBA in Event Management",
   },
   {
     id: "madhav-chandak",
     name: "Madhav Shivratan Chandak",
     role: "Founder",
     initials: "MC",
-    image: "/images/founder-2.jpg",
-    focus: "TISSORA EVENTS • Ahmedabad",
+    image: "/images/madhav.jpeg",
+    imagePosition: "50% 35%",
+    qualification: "BCom Honours",
   },
   {
     id: "dhruv-modi",
     name: "Dhruv Arvindkumar Modi",
     role: "Founder",
     initials: "DM",
-    image: "/images/founder-3.jpg",
-    focus: "TISSORA EVENTS • Ahmedabad",
+    image: "/images/dhruv.jpeg",
+    imagePosition: "50% 38%",
+    qualification: "MBA in Business Analytics",
   },
 ];
 

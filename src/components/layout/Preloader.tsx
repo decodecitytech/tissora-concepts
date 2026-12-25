@@ -3,8 +3,9 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import {
-  TOTAL_HERO_FRAMES,
   fetchHeroFrameBlob,
+  getHeroFrameConfig,
+  isMobileHeroViewport,
 } from "@/lib/heroFrameStore";
 
 // 5 vertical curtain panels with staggered opening delays (center-first cascade)
@@ -29,20 +30,21 @@ export function Preloader() {
 
     let completed = 0;
     let nextIdx = 0;
-    const isMobile = window.innerWidth < 768;
+    const isMobile = isMobileHeroViewport();
+    const { totalFrames } = getHeroFrameConfig(isMobile);
     const concurrency = isMobile ? 4 : 10;
 
     const preloadNext = async () => {
-      while (!cancelled && nextIdx < TOTAL_HERO_FRAMES) {
+      while (!cancelled && nextIdx < totalFrames) {
         const idx = nextIdx++;
         try {
-          await fetchHeroFrameBlob(idx);
+          await fetchHeroFrameBlob(idx, isMobile);
         } catch {
           // Do not stall preloader if a single frame errors
         } finally {
           if (!cancelled) {
             completed += 1;
-            setProgress(Math.round((completed / TOTAL_HERO_FRAMES) * 100));
+            setProgress(Math.round((completed / totalFrames) * 100));
           }
         }
       }

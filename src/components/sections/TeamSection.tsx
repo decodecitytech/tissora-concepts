@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { MapPin, Quote } from "lucide-react";
+import { GraduationCap, Quote } from "lucide-react";
 import { BRAND_PROFILE, FOUNDERS } from "@/data/navigation";
 
 export function TeamSection() {
@@ -78,7 +78,12 @@ export function TeamSection() {
                   alt={`${founder.name} — ${founder.role}, ${BRAND_PROFILE.name}`}
                   loading="lazy"
                   decoding="async"
-                  className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                  style={
+                    founder.imagePosition
+                      ? { objectPosition: founder.imagePosition }
+                      : undefined
+                  }
+                  className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                 />
                 <div
                   aria-hidden="true"
@@ -105,9 +110,12 @@ export function TeamSection() {
                     </p>
                   </div>
                 </div>
-                <p className="mt-3 flex items-center gap-1.5 text-xs text-[#111215]/55">
-                  <MapPin className="h-3.5 w-3.5 text-[#cdad46]" strokeWidth={1.6} />
-                  <span>{founder.focus}</span>
+                <p className="mt-3 flex items-center gap-1.5 text-xs text-[#111215]/60">
+                  <GraduationCap
+                    className="h-3.5 w-3.5 shrink-0 text-[#cdad46]"
+                    strokeWidth={1.6}
+                  />
+                  <span>{founder.qualification}</span>
                 </p>
               </div>
             </motion.article>
