@@ -56,7 +56,7 @@ export function AboutSection() {
           </div>
 
           <p className="hidden text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#111215]/55 md:block">
-            Ahmedabad, Gujarat, India &bull; Est. 2026
+            Ahmedabad, Gujarat, India &bull; 5+ Years Experience
           </p>
         </motion.div>
 
@@ -83,11 +83,12 @@ export function AboutSection() {
             </h2>
 
             <p className="mt-6 max-w-[440px] text-[15px] leading-[1.64] text-[#111215]/75">
-              TISSORA EVENTS is a luxury event planning, design and production
-              company based in Ahmedabad, Gujarat. From intimate gatherings to
-              grand destination weddings and corporate celebrations, we combine
-              creativity, precision, and attention to detail to transform ideas
-              into immersive experiences.
+              TISSORA CONCEPTS is a luxury event management, design and
+              production firm based in Ahmedabad, Gujarat with over five years
+              of experience. From intimate gatherings to grand destination
+              weddings and corporate celebrations, we combine creativity,
+              precision, and attention to detail to transform ideas into
+              immersive experiences.
             </p>
 
             <p className="mt-4 max-w-[440px] font-[family-name:var(--font-serif)] text-lg italic leading-snug text-[#111215]/85">

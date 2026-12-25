@@ -18,11 +18,12 @@ const cormorant = Cormorant_Garamond({
 
 export const metadata: Metadata = {
   title:
-    "TISSORA EVENTS | Luxury Wedding & Event Management, Ahmedabad",
+    "TISSORA CONCEPTS | Luxury Wedding & Event Management, Ahmedabad",
   description:
-    "TISSORA EVENTS is a luxury wedding planning, event design, and production company based in Ahmedabad, Gujarat. Creating experiences and crafting memories across destination weddings, décor, production, fabrication, entertainment, and hospitality.",
+    "TISSORA CONCEPTS is a luxury wedding planning, event design, and production firm based in Ahmedabad, Gujarat with 5+ years of experience. Creating experiences and crafting memories across destination weddings, décor, production, fabrication, entertainment, and hospitality.",
   keywords: [
-    "TISSORA EVENTS",
+    "TISSORA CONCEPTS",
+    "Event Management Firm Ahmedabad",
     "Luxury Wedding Management Ahmedabad",
     "Wedding Planning Ahmedabad",
     "Wedding Decor and Design",

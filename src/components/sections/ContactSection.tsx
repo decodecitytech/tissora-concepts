@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowRight, CheckCircle2, Clock, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowRight, CheckCircle2, Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { BRAND_PROFILE, CORE_SERVICES } from "@/data/navigation";
 
 export function ContactSection() {
@@ -103,6 +103,24 @@ export function ContactSection() {
     setSubmitted(true);
   };
 
+  const inquirySummary = [
+    `Hello ${BRAND_PROFILE.name},`,
+    "",
+    `Name: ${name}`,
+    `Email: ${email}`,
+    phone.trim() ? `Phone: ${phone.trim()}` : null,
+    selectedServices.length > 0
+      ? `Services: ${selectedServices.join(", ")}`
+      : null,
+    eventDetails.trim() ? `Event Details: ${eventDetails.trim()}` : null,
+  ]
+    .filter(Boolean)
+    .join("\n");
+
+  const whatsappInquiryUrl = `https://wa.me/${BRAND_PROFILE.whatsappNumber}?text=${encodeURIComponent(inquirySummary)}`;
+  const mailtoInquiryUrl = `mailto:${BRAND_PROFILE.email}?subject=${encodeURIComponent(`Event Inquiry from ${name}`)}&body=${encodeURIComponent(inquirySummary)}`;
+  const mapsSearchUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(BRAND_PROFILE.address)}`;
+
   return (
     <section
       id="contact"
@@ -152,51 +170,79 @@ export function ContactSection() {
             </p>
 
             <div className="mt-10 space-y-4 border-t border-white/15 pt-7">
-              <div className="flex items-center gap-3.5 text-sm text-white/90">
-                <span className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-[#111215]/60 text-[#e0b95a] backdrop-blur-md">
+              <div className="flex items-start gap-3.5 text-sm text-white/90">
+                <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/15 bg-[#111215]/60 text-[#e0b95a] backdrop-blur-md">
                   <MapPin className="h-4 w-4" strokeWidth={1.6} />
                 </span>
                 <div>
                   <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-white/45">
                     Head Office
                   </p>
-                  <p>{BRAND_PROFILE.location}</p>
+                  <a
+                    href={mapsSearchUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="leading-snug transition-colors hover:text-[#edd37e]"
+                  >
+                    {BRAND_PROFILE.address}
+                  </a>
                 </div>
               </div>
 
-              <div className="flex items-center gap-3.5 text-sm text-white/75">
-                <span className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-[#111215]/60 text-[#e0b95a] backdrop-blur-md">
+              <div className="flex items-center gap-3.5 text-sm text-white/90">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/15 bg-[#111215]/60 text-[#e0b95a] backdrop-blur-md">
                   <Mail className="h-4 w-4" strokeWidth={1.6} />
                 </span>
                 <div>
                   <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-white/45">
                     Official Email
                   </p>
-                  <p>To be provided</p>
+                  <a
+                    href={`mailto:${BRAND_PROFILE.email}`}
+                    className="transition-colors hover:text-[#edd37e]"
+                  >
+                    {BRAND_PROFILE.email}
+                  </a>
                 </div>
               </div>
 
-              <div className="flex items-center gap-3.5 text-sm text-white/75">
-                <span className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-[#111215]/60 text-[#e0b95a] backdrop-blur-md">
+              <div className="flex items-center gap-3.5 text-sm text-white/90">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/15 bg-[#111215]/60 text-[#e0b95a] backdrop-blur-md">
                   <Phone className="h-4 w-4" strokeWidth={1.6} />
                 </span>
                 <div>
                   <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-white/45">
                     Telephone / WhatsApp
                   </p>
-                  <p>To be provided</p>
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                    <a
+                      href={`tel:${BRAND_PROFILE.phoneHref}`}
+                      className="transition-colors hover:text-[#edd37e]"
+                    >
+                      {BRAND_PROFILE.phone}
+                    </a>
+                    <a
+                      href={`https://wa.me/${BRAND_PROFILE.whatsappNumber}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-xs font-medium text-[#edd37e] underline decoration-[#e0b95a]/40 underline-offset-4 transition-colors hover:text-white"
+                    >
+                      <MessageCircle className="h-3 w-3" strokeWidth={1.8} />
+                      <span>WhatsApp</span>
+                    </a>
+                  </div>
                 </div>
               </div>
 
-              <div className="flex items-center gap-3.5 text-sm text-white/75">
-                <span className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-[#111215]/60 text-[#e0b95a] backdrop-blur-md">
+              <div className="flex items-center gap-3.5 text-sm text-white/90">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/15 bg-[#111215]/60 text-[#e0b95a] backdrop-blur-md">
                   <Clock className="h-4 w-4" strokeWidth={1.6} />
                 </span>
                 <div>
                   <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-white/45">
                     Working Hours
                   </p>
-                  <p>To be provided</p>
+                  <p>{BRAND_PROFILE.workingHours}</p>
                 </div>
               </div>
             </div>
@@ -213,17 +259,34 @@ export function ContactSection() {
                   <CheckCircle2 className="h-7 w-7" strokeWidth={1.6} />
                 </div>
                 <h3 className="mt-6 font-[family-name:var(--font-serif)] text-3xl font-medium text-white">
-                  Inquiry Noted
+                  Inquiry Ready
                 </h3>
                 <p className="mt-3 max-w-md text-sm leading-relaxed text-[#c7c4bc]">
-                  Thank you, <span className="text-white">{name}</span>. Your
-                  details for{" "}
+                  Thank you, <span className="text-white">{name}</span>. Send
+                  your details for{" "}
                   {selectedServices.length > 0
                     ? selectedServices.join(", ")
                     : "your upcoming event"}{" "}
-                  have been captured locally while {BRAND_PROFILE.name} finalizes
-                  its official email endpoint.
+                  directly to {BRAND_PROFILE.name} via WhatsApp or email.
                 </p>
+                <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+                  <a
+                    href={whatsappInquiryUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="bg-gold-metallic inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-xs font-semibold uppercase tracking-widest text-[#111215] transition-transform hover:scale-[1.02]"
+                  >
+                    <MessageCircle className="h-4 w-4" strokeWidth={1.8} />
+                    <span>Send via WhatsApp</span>
+                  </a>
+                  <a
+                    href={mailtoInquiryUrl}
+                    className="inline-flex items-center gap-2 rounded-full border border-[#e0b95a]/50 px-6 py-2.5 text-xs font-semibold uppercase tracking-widest text-[#edd37e] transition hover:border-[#edd37e] hover:bg-[#e0b95a]/10"
+                  >
+                    <Mail className="h-4 w-4" strokeWidth={1.8} />
+                    <span>Send via Email</span>
+                  </a>
+                </div>
                 <button
                   type="button"
                   onClick={() => {
@@ -233,7 +296,7 @@ export function ContactSection() {
                     setPhone("");
                     setEventDetails("");
                   }}
-                  className="mt-8 rounded-full border border-white/20 px-6 py-2.5 text-xs font-semibold uppercase tracking-widest text-white transition hover:border-[#e0b95a] hover:text-[#edd37e]"
+                  className="mt-6 rounded-full border border-white/20 px-5 py-2 text-[11px] font-semibold uppercase tracking-widest text-white/75 transition hover:border-white/40 hover:text-white"
                 >
                   Submit Another Inquiry
                 </button>

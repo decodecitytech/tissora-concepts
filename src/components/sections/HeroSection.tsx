@@ -364,7 +364,7 @@ export function HeroSection() {
       {/* Full-Bleed Canvas Background — Razor-Sharp Native Pixels on Mobile; Optical Soften Kept on Desktop */}
       <canvas
         ref={canvasRef}
-        aria-label="TISSORA EVENTS luxury wedding planning and event production showcase"
+        aria-label="TISSORA CONCEPTS luxury wedding planning and event production showcase"
         className="absolute inset-0 h-full w-full transform-gpu brightness-[0.96] contrast-[1.03] saturate-[0.96] md:scale-[1.015] md:brightness-[0.94] md:contrast-[1.04] md:saturate-[0.9] md:blur-[0.5px]"
       />
 

@@ -76,7 +76,7 @@ export function Preloader() {
 
   return (
     <div
-      aria-label="Loading TISSORA EVENTS"
+      aria-label="Loading TISSORA CONCEPTS"
       className="fixed inset-0 z-[100] overflow-hidden"
       style={{ pointerEvents: exiting ? "none" : "auto" }}
     >
@@ -106,7 +106,7 @@ export function Preloader() {
       >
         <img
           src="/images/tissora-logo.png"
-          alt="TISSORA EVENTS"
+          alt="TISSORA CONCEPTS"
           className="h-10 w-auto object-contain sm:h-12"
         />
 

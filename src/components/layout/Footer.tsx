@@ -1,4 +1,4 @@
-import { MapPin } from "lucide-react";
+import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import { BRAND_PROFILE, CORE_SERVICES, NAV_ITEMS } from "@/data/navigation";
 
 export function Footer() {
@@ -8,22 +8,59 @@ export function Footer() {
         <div className="grid grid-cols-1 gap-12 md:grid-cols-12">
           {/* Brand Column */}
           <div className="md:col-span-5">
-            <a href="#hero" aria-label="TISSORA EVENTS Home">
+            <a href="#hero" aria-label="TISSORA CONCEPTS Home">
               <img
                 src="/images/tissora-logo.png"
-                alt="TISSORA EVENTS"
+                alt="TISSORA CONCEPTS"
                 className="h-9 w-auto object-contain"
               />
             </a>
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-[#c7c4bc]">
               {BRAND_PROFILE.category}. {BRAND_PROFILE.tagline}
             </p>
-            <p className="mt-4 flex items-center gap-2 text-xs text-white/60">
-              <MapPin className="h-3.5 w-3.5 text-[#e0b95a]" strokeWidth={1.6} />
-              <span>
-                {BRAND_PROFILE.location} &bull; Est. {BRAND_PROFILE.established}
-              </span>
-            </p>
+            <div className="mt-5 space-y-2.5 text-xs text-white/65">
+              <p className="flex items-start gap-2.5">
+                <MapPin
+                  className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#e0b95a]"
+                  strokeWidth={1.6}
+                />
+                <span>
+                  {BRAND_PROFILE.address} &bull; {BRAND_PROFILE.experience}{" "}
+                  Experience
+                </span>
+              </p>
+              <p className="flex items-center gap-2.5">
+                <Phone
+                  className="h-3.5 w-3.5 shrink-0 text-[#e0b95a]"
+                  strokeWidth={1.6}
+                />
+                <a
+                  href={`tel:${BRAND_PROFILE.phoneHref}`}
+                  className="transition-colors hover:text-[#edd37e]"
+                >
+                  {BRAND_PROFILE.phone}
+                </a>
+              </p>
+              <p className="flex items-center gap-2.5">
+                <Mail
+                  className="h-3.5 w-3.5 shrink-0 text-[#e0b95a]"
+                  strokeWidth={1.6}
+                />
+                <a
+                  href={`mailto:${BRAND_PROFILE.email}`}
+                  className="transition-colors hover:text-[#edd37e]"
+                >
+                  {BRAND_PROFILE.email}
+                </a>
+              </p>
+              <p className="flex items-center gap-2.5">
+                <Clock
+                  className="h-3.5 w-3.5 shrink-0 text-[#e0b95a]"
+                  strokeWidth={1.6}
+                />
+                <span>{BRAND_PROFILE.workingHours}</span>
+              </p>
+            </div>
           </div>
 
           {/* Navigation Column */}
@@ -67,7 +104,7 @@ export function Footer() {
 
         <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 text-xs text-white/45 sm:flex-row">
           <p>
-            &copy; {BRAND_PROFILE.established} {BRAND_PROFILE.name}. All rights
+            &copy; {BRAND_PROFILE.copyrightYear} {BRAND_PROFILE.name}. All rights
             reserved.
           </p>
           <p className="tracking-wide">{BRAND_PROFILE.altTagline}</p>

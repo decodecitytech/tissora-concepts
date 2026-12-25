@@ -62,6 +62,9 @@ export interface FounderMember {
   image: string;
   imagePosition?: string;
   qualification: string;
+  phone?: string;
+  phoneHref?: string;
+  email?: string;
 }
 
 export interface CoreValueItem {
@@ -86,20 +89,28 @@ export interface GalleryItem {
 }
 
 export const BRAND_PROFILE = {
-  name: "TISSORA EVENTS",
+  name: "TISSORA CONCEPTS",
   category: "Luxury Wedding & Event Management",
-  established: "2026",
+  experience: "5+ Years",
+  copyrightYear: "2026",
   location: "Ahmedabad, Gujarat, India",
+  address:
+    "1006, I Square Corporate Park, Science City Road, Behind Marengo CIMS Hospital, Ahmedabad",
+  phone: "+91 70960 92374",
+  phoneHref: "+917096092374",
+  whatsappNumber: "917096092374",
+  email: "tissoraconcepts@gmail.com",
+  workingHours: "9:00 AM – 8:00 PM",
   tagline: "Creating Experiences. Crafting Memories.",
   altTagline: "Where Imagination Meets Celebration.",
   philosophy:
     "Every celebration has a story. We create the experience that brings it to life.",
   storyQuote:
-    "Our story is just beginning, and every event is another opportunity to create something extraordinary.",
+    "With over five years of experience, every event is another opportunity to create something extraordinary.",
   mission:
     "To create exceptional celebrations through innovative concepts, personalised planning, sophisticated design and flawless execution while delivering an extraordinary experience to every client.",
   vision:
-    "To establish TISSORA EVENTS as a recognised name in the luxury wedding and event industry, known for its distinctive creativity, uncompromising quality and memorable experiences.",
+    "To establish TISSORA CONCEPTS as a recognised name in the luxury wedding and event industry, known for its distinctive creativity, uncompromising quality and memorable experiences.",
 };
 
 export const NAV_ITEMS: NavItem[] = [
@@ -171,8 +182,8 @@ export const HERO_SCENES: HeroScene[] = [
 ];
 
 export const ABOUT_STATS: AboutStat[] = [
-  { value: "2026", label: "Established" },
-  { value: "03", label: "Founders" },
+  { value: "5+", label: "Years Experience" },
+  { value: "03", label: "Co-Founders" },
   { value: "07", label: "Core Services" },
 ];
 
@@ -182,7 +193,7 @@ export const ABOUT_IMAGE_PAIRS: AboutImagePair[] = [
     theme: "Luxury Weddings",
     primarySrc: "/images/about-arch-main.jpg",
     primaryAlt:
-      "TISSORA EVENTS luxury wedding mandap décor with white drapery and florals",
+      "TISSORA CONCEPTS luxury wedding mandap décor with white drapery and florals",
     secondarySrc: "/images/service-decorations.jpg",
     secondaryAlt:
       "Bespoke floral arch and thematic wedding décor design",
@@ -232,31 +243,38 @@ export const ABOUT_VALUE_PROPS: ValueProp[] = [
 
 export const FOUNDERS: FounderMember[] = [
   {
-    id: "dipak-chaturvedi",
-    name: "Dipak Jayesh Chaturvedi",
-    role: "Founder",
-    initials: "DC",
-    image: "/images/deepak.jpeg",
-    imagePosition: "50% 62%",
-    qualification: "MBA in Event Management",
-  },
-  {
-    id: "madhav-chandak",
-    name: "Madhav Shivratan Chandak",
-    role: "Founder",
-    initials: "MC",
-    image: "/images/madhav.jpeg",
-    imagePosition: "50% 35%",
-    qualification: "BCom Honours",
-  },
-  {
     id: "dhruv-modi",
     name: "Dhruv Arvindkumar Modi",
-    role: "Founder",
+    role: "Co-Founder & Managing Director",
     initials: "DM",
     image: "/images/dhruv.jpeg",
     imagePosition: "50% 38%",
     qualification: "MBA in Business Analytics",
+    phone: "+91 70960 92374",
+    phoneHref: "+917096092374",
+    email: "tissoraconcepts@gmail.com",
+  },
+  {
+    id: "madhav-chandak",
+    name: "Madhav Shivratan Chandak",
+    role: "Co-Founder",
+    initials: "MC",
+    image: "/images/madhav.jpeg",
+    imagePosition: "50% 35%",
+    qualification: "BCom Honours",
+    phone: "+91 92652 53130",
+    phoneHref: "+919265253130",
+  },
+  {
+    id: "dipak-chaturvedi",
+    name: "Dipak Jayesh Chaturvedi",
+    role: "Co-Founder",
+    initials: "DC",
+    image: "/images/deepak.jpeg",
+    imagePosition: "50% 62%",
+    qualification: "MBA in Event Management",
+    phone: "+91 73834 07598",
+    phoneHref: "+917383407598",
   },
 ];
 

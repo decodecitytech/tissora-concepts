@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { GraduationCap, Quote } from "lucide-react";
+import { GraduationCap, Mail, Phone, Quote } from "lucide-react";
 import { BRAND_PROFILE, FOUNDERS } from "@/data/navigation";
 
 export function TeamSection() {
@@ -26,7 +26,7 @@ export function TeamSection() {
             </span>
           </div>
           <p className="hidden text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#111215]/55 md:block">
-            Founded {BRAND_PROFILE.established} &bull; {BRAND_PROFILE.location}
+            {BRAND_PROFILE.experience} Experience &bull; {BRAND_PROFILE.location}
           </p>
         </motion.div>
 
@@ -40,7 +40,7 @@ export function TeamSection() {
         >
           <div className="lg:col-span-6">
             <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.22em] text-[#cdad46]">
-              The Founders
+              The Co-Founders
             </p>
             <h2 className="font-[family-name:var(--font-serif)] text-4xl font-medium leading-[1.02] tracking-tight text-[#111215] sm:text-5xl lg:text-6xl">
               Three Minds.{" "}
@@ -110,13 +110,43 @@ export function TeamSection() {
                     </p>
                   </div>
                 </div>
-                <p className="mt-3 flex items-center gap-1.5 text-xs text-[#111215]/60">
-                  <GraduationCap
-                    className="h-3.5 w-3.5 shrink-0 text-[#cdad46]"
-                    strokeWidth={1.6}
-                  />
-                  <span>{founder.qualification}</span>
-                </p>
+                <div className="mt-3 space-y-1.5 text-xs text-[#111215]/60">
+                  <p className="flex items-center gap-1.5">
+                    <GraduationCap
+                      className="h-3.5 w-3.5 shrink-0 text-[#cdad46]"
+                      strokeWidth={1.6}
+                    />
+                    <span>{founder.qualification}</span>
+                  </p>
+                  {founder.phone && founder.phoneHref && (
+                    <p className="flex items-center gap-1.5">
+                      <Phone
+                        className="h-3.5 w-3.5 shrink-0 text-[#cdad46]"
+                        strokeWidth={1.6}
+                      />
+                      <a
+                        href={`tel:${founder.phoneHref}`}
+                        className="transition-colors hover:text-[#111215]"
+                      >
+                        {founder.phone}
+                      </a>
+                    </p>
+                  )}
+                  {founder.email && (
+                    <p className="flex items-center gap-1.5">
+                      <Mail
+                        className="h-3.5 w-3.5 shrink-0 text-[#cdad46]"
+                        strokeWidth={1.6}
+                      />
+                      <a
+                        href={`mailto:${founder.email}`}
+                        className="truncate transition-colors hover:text-[#111215]"
+                      >
+                        {founder.email}
+                      </a>
+                    </p>
+                  )}
+                </div>
               </div>
             </motion.article>
           ))}
@@ -135,7 +165,7 @@ export function TeamSection() {
             &ldquo;{BRAND_PROFILE.storyQuote}&rdquo;
           </p>
           <p className="mt-4 text-[10.5px] font-semibold uppercase tracking-[0.24em] text-[#cdad46]">
-            {BRAND_PROFILE.name} &bull; Est. {BRAND_PROFILE.established}
+            {BRAND_PROFILE.name} &bull; {BRAND_PROFILE.experience} Experience
           </p>
         </motion.div>
       </div>

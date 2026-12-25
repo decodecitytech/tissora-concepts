@@ -140,7 +140,7 @@ export function SignatureExperiencesSection() {
             </svg>
 
             <p className="text-[15px] leading-relaxed text-[#111215]/75">
-              Every celebration has a story. Explore how TISSORA EVENTS brings
+              Every celebration has a story. Explore how TISSORA CONCEPTS brings
               luxury weddings, destination celebrations, social parties, and
               corporate gatherings to life.
             </p>

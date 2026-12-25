@@ -38,7 +38,7 @@ export function ValuesSection() {
             <div className="mt-9 flex items-center gap-4">
               <span className="h-px w-10 bg-[#e0b95a]/60" />
               <span className="text-[10.5px] font-semibold uppercase tracking-[0.24em] text-white/50">
-                {BRAND_PROFILE.name} &bull; Est. {BRAND_PROFILE.established}
+                {BRAND_PROFILE.name} &bull; {BRAND_PROFILE.experience} Experience
               </span>
             </div>
           </motion.div>
