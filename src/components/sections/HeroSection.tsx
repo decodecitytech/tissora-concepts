@@ -361,11 +361,11 @@ export function HeroSection() {
       ref={sectionRef}
       className="relative h-screen w-full overflow-hidden bg-[#111215]"
     >
-      {/* Full-Bleed Canvas Background with Whisper-Light Optical Smoothing & Luxury Grade */}
+      {/* Full-Bleed Canvas Background — Razor-Sharp Native Pixels on Mobile; Optical Soften Kept on Desktop */}
       <canvas
         ref={canvasRef}
         aria-label="TISSORA EVENTS luxury wedding planning and event production showcase"
-        className="absolute inset-0 h-full w-full scale-[1.015] transform-gpu brightness-[0.94] contrast-[1.04] saturate-[0.9] blur-[0.5px]"
+        className="absolute inset-0 h-full w-full transform-gpu brightness-[0.96] contrast-[1.03] saturate-[0.96] md:scale-[1.015] md:brightness-[0.94] md:contrast-[1.04] md:saturate-[0.9] md:blur-[0.5px]"
       />
 
       {/* Unified Warm Luxury Color-Grade Wash (melds all 4 clips into one cohesive film tone) */}
@@ -394,10 +394,10 @@ export function HeroSection() {
         className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#111215]/60 via-transparent to-[#111215]/74"
       />
 
-      {/* Subtle 35mm Film Grain Overlay (masks compression grit & color banding; zero animation cost) */}
+      {/* Subtle 35mm Film Grain Overlay (lighter on mobile to preserve crispness; zero animation cost) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-[0.045] mix-blend-overlay"
+        className="pointer-events-none absolute inset-0 opacity-[0.025] mix-blend-overlay md:opacity-[0.045]"
         style={{
           backgroundImage: FILM_GRAIN_URI,
           backgroundRepeat: "repeat",
@@ -461,9 +461,9 @@ export function HeroSection() {
                 </div>
               </div>
 
-                {/* Solid Non-Transparent 4-Chapter Scene Bar (cleanly conceals corner watermarks on mobile & desktop) */}
-                <div className="w-full border-t border-[#e0b95a]/20 bg-[#111215] py-5 sm:py-4">
-                  <div className="mx-auto flex min-h-[76px] max-w-7xl flex-col justify-center gap-2.5 px-4 sm:min-h-0 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-6 lg:px-10">
+                {/* 4-Chapter Scene Bar — Solid #111215 on Mobile Only (hides Gemini sparkle); Transparent on Desktop */}
+                <div className="w-full border-t border-[#e0b95a]/20 bg-[#111215] py-5 md:border-t-0 md:bg-transparent md:py-0 md:pb-10">
+                  <div className="mx-auto flex min-h-[76px] max-w-7xl flex-col justify-center gap-2.5 px-4 sm:px-6 md:min-h-0 md:flex-row md:items-center md:justify-between md:gap-4 md:border-t md:border-white/15 md:pt-4 lg:px-10">
                     <div className="grid grid-cols-2 gap-x-3 gap-y-3 sm:flex sm:items-center sm:gap-8">
                       {HERO_SCENES.map((scene, idx) => {
                         const isActive = idx === activeSceneIndex;

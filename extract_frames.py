@@ -75,6 +75,7 @@ def extract_combined_frames(
     quality: int,
     sharpen: float,
     prefix: str,
+    lossless: bool = False,
 ) -> list[Path]:
     """Speed up and concatenate clips, then write numbered WebP frames."""
     for clip in clips:
@@ -99,6 +100,11 @@ def extract_combined_frames(
 
     filter_complex = build_filter_complex(len(clips), speed=speed, fps=fps, sharpen=sharpen)
     output_pattern = output_dir / f"{prefix}%04d.webp"
+    codec_args = (
+        ["-lossless", "1", "-quality", "50", "-compression_level", "3"]
+        if lossless
+        else ["-quality", str(quality), "-compression_level", "6", "-preset", "photo"]
+    )
     cmd.extend(
         [
             "-filter_complex",
@@ -109,21 +115,17 @@ def extract_combined_frames(
             "lanczos+accurate_rnd+full_chroma_int+full_chroma_inp",
             "-c:v",
             "libwebp",
-            "-quality",
-            str(quality),
-            "-compression_level",
-            "6",
-            "-preset",
-            "photo",
+            *codec_args,
             "-start_number",
             "1",
             str(output_pattern),
         ]
     )
 
+    mode_label = "WebP LOSSLESS" if lossless else f"WebP q={quality}"
     print(
         f"Processing {len(clips)} clips at {speed:g}x speed, {fps:g} fps "
-        f"-> {output_dir} (WebP q={quality})..."
+        f"-> {output_dir} ({mode_label})..."
     )
     result = subprocess.run(cmd, check=False)
     if result.returncode != 0:
@@ -164,6 +166,11 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         default=0.45,
         help="Contrast Adaptive Sharpening strength 0.0-1.0 (default: 0.45)",
     )
+    parser.add_argument(
+        "--lossless",
+        action="store_true",
+        help="Encode bit-for-bit lossless WebP frames",
+    )
     parser.add_argument("--prefix", default="frame_", help="Output filename prefix (default: frame_)")
     return parser.parse_args(argv)
 
@@ -179,6 +186,7 @@ def main(argv: list[str] | None = None) -> int:
         quality=args.quality,
         sharpen=args.sharpen,
         prefix=args.prefix,
+        lossless=args.lossless,
     )
     total_mb = sum(f.stat().st_size for f in frames) / (1024 * 1024)
     print(

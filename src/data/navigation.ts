@@ -124,7 +124,7 @@ export const HERO_SCENES: HeroScene[] = [
     startFrame: 1,
     endFrame: 53,
     mobileStartFrame: 1,
-    mobileEndFrame: 74,
+    mobileEndFrame: 82,
   },
   {
     id: "decor",
@@ -137,7 +137,7 @@ export const HERO_SCENES: HeroScene[] = [
       "Guest welcoming, accommodation coordination, logistics, and gracious hospitality curated for every family and celebration.",
     startFrame: 54,
     endFrame: 107,
-    mobileStartFrame: 75,
+    mobileStartFrame: 83,
     mobileEndFrame: 96,
   },
   {
