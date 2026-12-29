@@ -30,8 +30,6 @@ export interface HeroScene {
   description: string;
   startFrame: number;
   endFrame: number;
-  mobileStartFrame: number;
-  mobileEndFrame: number;
 }
 
 export interface AboutStat {
@@ -134,8 +132,6 @@ export const HERO_SCENES: HeroScene[] = [
       "Every celebration has a story. Thoughtful planning, bespoke décor, and seamless execution from Ahmedabad to destination venues.",
     startFrame: 1,
     endFrame: 53,
-    mobileStartFrame: 1,
-    mobileEndFrame: 82,
   },
   {
     id: "decor",
@@ -148,8 +144,6 @@ export const HERO_SCENES: HeroScene[] = [
       "Guest welcoming, accommodation coordination, logistics, and gracious hospitality curated for every family and celebration.",
     startFrame: 54,
     endFrame: 107,
-    mobileStartFrame: 83,
-    mobileEndFrame: 96,
   },
   {
     id: "fabrication",
@@ -162,8 +156,6 @@ export const HERO_SCENES: HeroScene[] = [
       "Bespoke entrance gates, floral arches, thematic styling, and custom-fabricated installations shaped around your venue.",
     startFrame: 108,
     endFrame: 161,
-    mobileStartFrame: 97,
-    mobileEndFrame: 135,
   },
   {
     id: "production",
@@ -176,8 +168,58 @@ export const HERO_SCENES: HeroScene[] = [
       "Stage execution, sound, lighting, LED installations, and on-site management crafted for corporate celebrations and grand gatherings.",
     startFrame: 162,
     endFrame: 213,
-    mobileStartFrame: 136,
-    mobileEndFrame: 160,
+  },
+];
+
+// Dedicated mobile frame-synced scenes for public/hero-frames-mobile (216 frames from Ai Reel.mp4 starting at old frame 6)
+export const MOBILE_HERO_SCENES: HeroScene[] = [
+  {
+    id: "mobile-decor",
+    index: "01",
+    label: "Home Décor",
+    eyebrow: "Home Décor & Floral Installations",
+    headlineTop: "Where Imagination",
+    headlineGold: "Meets Celebration.",
+    description:
+      "Bespoke entrance arches, floral styling, warm lighting, and custom-crafted décor designed around every home and venue.",
+    startFrame: 24,
+    endFrame: 46,
+  },
+  {
+    id: "mobile-wedding",
+    index: "02",
+    label: "Wedding Planning",
+    eyebrow: "Luxury Wedding & Event Management",
+    headlineTop: "Creating",
+    headlineGold: "Experiences.",
+    description:
+      "Every celebration has a story. Thoughtful planning, bespoke décor, and seamless execution from Ahmedabad to destination venues.",
+    startFrame: 47,
+    endFrame: 85,
+  },
+  {
+    id: "mobile-hospitality",
+    index: "03",
+    label: "Hospitality",
+    eyebrow: "Hospitality & Guest Management",
+    headlineTop: "Crafting",
+    headlineGold: "Memories.",
+    description:
+      "Guest welcoming, curated dining presentations, accommodation coordination, and gracious hospitality for every celebration.",
+    startFrame: 119,
+    endFrame: 135,
+  },
+  {
+    id: "mobile-corporate",
+    index: "04",
+    label: "Corporate Events",
+    eyebrow: "Corporate & Large-Scale Events",
+    headlineTop: "Seamless",
+    headlineGold: "Production.",
+    description:
+      "Stage execution, sound, lighting, LED installations, and on-site management crafted for corporate celebrations and grand gatherings.",
+    startFrame: 136,
+    endFrame: 216,
   },
 ];
 
@@ -247,8 +289,8 @@ export const FOUNDERS: FounderMember[] = [
     name: "Dhruv Arvindkumar Modi",
     role: "Co-Founder & Managing Director",
     initials: "DM",
-    image: "/images/dhruv.jpeg",
-    imagePosition: "50% 38%",
+    image: "/images/dhruv.png",
+    imagePosition: "50% 30%",
     qualification: "MBA in Business Analytics",
     phone: "+91 70960 92374",
     phoneHref: "+917096092374",
@@ -259,8 +301,8 @@ export const FOUNDERS: FounderMember[] = [
     name: "Madhav Shivratan Chandak",
     role: "Co-Founder",
     initials: "MC",
-    image: "/images/madhav.jpeg",
-    imagePosition: "50% 35%",
+    image: "/images/madhav.png",
+    imagePosition: "50% 30%",
     qualification: "BCom Honours",
     phone: "+91 92652 53130",
     phoneHref: "+919265253130",
@@ -270,8 +312,8 @@ export const FOUNDERS: FounderMember[] = [
     name: "Dipak Jayesh Chaturvedi",
     role: "Co-Founder",
     initials: "DC",
-    image: "/images/deepak.jpeg",
-    imagePosition: "50% 62%",
+    image: "/images/deepak.png",
+    imagePosition: "50% 30%",
     qualification: "MBA in Event Management",
     phone: "+91 73834 07598",
     phoneHref: "+917383407598",

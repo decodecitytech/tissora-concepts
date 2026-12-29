@@ -5,37 +5,34 @@ import { AnimatePresence, motion } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
-import { HERO_SCENES, type HeroScene } from "@/data/navigation";
+import {
+  HERO_SCENES,
+  MOBILE_HERO_SCENES,
+  type HeroScene,
+} from "@/data/navigation";
 import {
   fetchHeroFrameBlob,
   getHeroFrameConfig,
   isMobileHeroViewport,
 } from "@/lib/heroFrameStore";
 
-// Balanced decoded ImageBitmap windows (mobile uses native 720x1280 portrait frames; desktop uses 1920x1080)
+// Balanced decoded ImageBitmap windows (native 1080x1920 portrait on mobile; 1920x1080 landscape on desktop)
 const DESKTOP_WINDOW_BEHIND = 16;
 const DESKTOP_WINDOW_AHEAD = 24;
-const MOBILE_WINDOW_BEHIND = 6;
-const MOBILE_WINDOW_AHEAD = 10;
+const MOBILE_WINDOW_BEHIND = 4;
+const MOBILE_WINDOW_AHEAD = 6;
 const IDLE_SWITCH_MS = 3800;
 const FILM_GRAIN_URI =
   "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")";
 
-function getSceneRange(
-  scene: HeroScene,
-  isMobile: boolean
-): { start: number; end: number } {
-  return isMobile
-    ? { start: scene.mobileStartFrame, end: scene.mobileEndFrame }
-    : { start: scene.startFrame, end: scene.endFrame };
-}
-
-function getSceneIndex(frameNumber: number, isMobile: boolean): number {
-  const idx = HERO_SCENES.findIndex((scene) => {
-    const { start, end } = getSceneRange(scene, isMobile);
-    return frameNumber >= start && frameNumber <= end;
-  });
-  return idx === -1 ? 0 : idx;
+function getSceneIndex(frameNumber: number, scenes: HeroScene[]): number {
+  let idx = 0;
+  for (let i = 0; i < scenes.length; i++) {
+    if (frameNumber >= scenes[i].startFrame) {
+      idx = i;
+    }
+  }
+  return idx;
 }
 
 export function HeroSection() {
@@ -54,8 +51,10 @@ export function HeroSection() {
   const heroProgressRef = useRef<number>(0);
   const jumpToSceneRef = useRef<((sceneIdx: number) => void) | null>(null);
   const [activeSceneIndex, setActiveSceneIndex] = useState(0);
+  const [isMobileView, setIsMobileView] = useState(false);
 
-  const activeScene = HERO_SCENES[activeSceneIndex] ?? HERO_SCENES[0];
+  const scenes = isMobileView ? MOBILE_HERO_SCENES : HERO_SCENES;
+  const activeScene = scenes[activeSceneIndex] ?? scenes[0];
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -71,28 +70,33 @@ export function HeroSection() {
     loadingRef.current.clear();
     lastActivityRef.current = performance.now();
     const isMobile = isMobileHeroViewport();
+    const activeScenes = isMobile ? MOBILE_HERO_SCENES : HERO_SCENES;
+    setIsMobileView(isMobile);
     const { totalFrames } = getHeroFrameConfig(isMobile);
     const windowBehind = isMobile ? MOBILE_WINDOW_BEHIND : DESKTOP_WINDOW_BEHIND;
     const windowAhead = isMobile ? MOBILE_WINDOW_AHEAD : DESKTOP_WINDOW_AHEAD;
     const scrollRunway = isMobile ? "+=2000" : "+=3000";
 
     const updateProgressBars = (frameNumber: number) => {
-      const sceneIdx = getSceneIndex(frameNumber, isMobile);
+      const sceneIdx = getSceneIndex(frameNumber, activeScenes);
       if (sceneIdx !== activeSceneRef.current) {
         activeSceneRef.current = sceneIdx;
         setActiveSceneIndex(sceneIdx);
       }
 
-      for (let i = 0; i < HERO_SCENES.length; i++) {
+      for (let i = 0; i < activeScenes.length; i++) {
         const bar = barRefs.current[i];
         if (!bar) continue;
-        const { start, end } = getSceneRange(HERO_SCENES[i], isMobile);
+        const { startFrame, endFrame } = activeScenes[i];
         let pct = 0;
         if (i < sceneIdx) {
           pct = 100;
         } else if (i === sceneIdx) {
-          const len = end - start + 1;
-          pct = Math.min(100, Math.max(6, ((frameNumber - start + 1) / len) * 100));
+          const len = endFrame - startFrame + 1;
+          pct = Math.min(
+            100,
+            Math.max(6, ((frameNumber - startFrame + 1) / len) * 100)
+          );
         }
         bar.style.width = `${pct}%`;
       }
@@ -160,9 +164,7 @@ export function HeroSection() {
       const maxKeep = Math.min(totalFrames - 1, centerIdx + windowAhead);
 
       for (const [idx, bmp] of bitmapsRef.current.entries()) {
-        const isSceneStart = HERO_SCENES.some(
-          (s) => getSceneRange(s, isMobile).start - 1 === idx
-        );
+        const isSceneStart = activeScenes.some((s) => s.startFrame - 1 === idx);
         if (!isSceneStart && (idx < minKeep || idx > maxKeep)) {
           bmp.close();
           bitmapsRef.current.delete(idx);
@@ -186,7 +188,7 @@ export function HeroSection() {
         const blob = await fetchHeroFrameBlob(idx, isMobile);
         if (!blob || isCancelled) return;
 
-        // Decode at full native resolution (720x1280 portrait on mobile; 1920x1080 landscape on desktop)
+        // Decode at full native resolution (1080x1920 portrait on mobile; 1920x1080 landscape on desktop)
         const bitmap = await createImageBitmap(blob);
         if (isCancelled) {
           bitmap.close();
@@ -282,15 +284,15 @@ export function HeroSection() {
 
     // Initial decode of window + 4 scene start frames
     setTargetFrame(0, true);
-    for (const scene of HERO_SCENES) {
-      void ensureFrame(getSceneRange(scene, isMobile).start - 1, true);
+    for (const scene of activeScenes) {
+      void ensureFrame(scene.startFrame - 1, true);
     }
 
     jumpToSceneRef.current = (sceneIdx: number) => {
-      const targetScene = HERO_SCENES[sceneIdx];
+      const targetScene = activeScenes[sceneIdx];
       if (!targetScene) return;
       lastActivityRef.current = performance.now();
-      setTargetFrame(getSceneRange(targetScene, isMobile).start - 1, true);
+      setTargetFrame(targetScene.startFrame - 1, true);
     };
 
     const markUserScroll = () => {
@@ -302,9 +304,8 @@ export function HeroSection() {
       const heroInView = heroProgressRef.current < 0.98 && window.scrollY < 3200;
       const idleElapsed = performance.now() - lastActivityRef.current;
       if (heroInView && idleElapsed >= IDLE_SWITCH_MS) {
-        const nextSceneIdx = (activeSceneRef.current + 1) % HERO_SCENES.length;
-        const nextFirstFrame =
-          getSceneRange(HERO_SCENES[nextSceneIdx], isMobile).start - 1;
+        const nextSceneIdx = (activeSceneRef.current + 1) % activeScenes.length;
+        const nextFirstFrame = activeScenes[nextSceneIdx].startFrame - 1;
         lastActivityRef.current = performance.now();
         setTargetFrame(nextFirstFrame, true);
       }
@@ -465,7 +466,7 @@ export function HeroSection() {
                 <div className="w-full border-t border-[#e0b95a]/20 bg-[#111215] py-5 md:border-t-0 md:bg-transparent md:py-0 md:pb-10">
                   <div className="mx-auto flex min-h-[76px] max-w-7xl flex-col justify-center gap-2.5 px-4 sm:px-6 md:min-h-0 md:flex-row md:items-center md:justify-between md:gap-4 md:border-t md:border-white/15 md:pt-4 lg:px-10">
                     <div className="grid grid-cols-2 gap-x-3 gap-y-3 sm:flex sm:items-center sm:gap-8">
-                      {HERO_SCENES.map((scene, idx) => {
+                      {scenes.map((scene, idx) => {
                         const isActive = idx === activeSceneIndex;
                         return (
                           <button

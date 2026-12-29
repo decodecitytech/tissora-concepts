@@ -3,12 +3,12 @@
  * fetched once by Preloader so HeroSection never hits disk/network while scrolling,
  * with strict desktop/mobile isolation and in-flight request deduplication.
  *
- * Mobile viewports (< 768px) load ONLY /hero-frames-mobile/ (720x1280 portrait).
+ * Mobile viewports (< 768px) load ONLY /hero-frames-mobile/ (1080x1920 portrait).
  * Desktop viewports (>= 768px) load ONLY /hero-frames/ (1920x1080 landscape).
  */
 
 export const DESKTOP_HERO_FRAMES = 213;
-export const MOBILE_HERO_FRAMES = 160;
+export const MOBILE_HERO_FRAMES = 216;
 export const TOTAL_HERO_FRAMES = DESKTOP_HERO_FRAMES;
 
 export interface HeroFrameConfig {
