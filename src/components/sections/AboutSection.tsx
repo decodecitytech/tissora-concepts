@@ -9,6 +9,7 @@ import {
   ABOUT_VALUE_PROPS,
   type ValueProp,
 } from "@/data/navigation";
+import { useGuest } from "@/components/providers/GuestProvider";
 
 function ValuePropIcon({ name }: { name: ValueProp["iconName"] }) {
   const cls = "h-5 w-5 text-[#cdad46]";
@@ -23,6 +24,7 @@ function ValuePropIcon({ name }: { name: ValueProp["iconName"] }) {
 }
 
 export function AboutSection() {
+  const { guestName } = useGuest();
   const [pairIndex, setPairIndex] = useState(0);
 
   useEffect(() => {
@@ -71,7 +73,9 @@ export function AboutSection() {
             className="lg:col-span-5"
           >
             <p className="mb-4 text-[11px] font-bold uppercase tracking-[0.18em] text-[#111215]/55">
-              Who We Are
+              {guestName
+                ? `${guestName}, here's a little about us`
+                : "Who We Are"}
             </p>
 
             <h2 className="font-[family-name:var(--font-sans)] text-5xl font-extrabold leading-[1.01] tracking-[-0.035em] text-[#111215] sm:text-6xl xl:text-[4.3rem]">

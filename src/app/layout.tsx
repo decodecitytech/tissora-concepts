@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
+import { GuestProvider } from "@/components/providers/GuestProvider";
 import "./globals.css";
 
 const plusJakarta = Plus_Jakarta_Sans({
@@ -44,7 +45,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${plusJakarta.variable} ${cormorant.variable}`}>
       <body className="bg-[#0a0a0b] text-[#f8f7f4] antialiased selection:bg-[#e0b95a]/30 selection:text-[#edd37e]">
-        {children}
+        <GuestProvider>{children}</GuestProvider>
       </body>
     </html>
   );

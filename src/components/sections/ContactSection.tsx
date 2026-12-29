@@ -5,8 +5,17 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowRight, CheckCircle2, Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { BRAND_PROFILE, CORE_SERVICES } from "@/data/navigation";
+import { useGuest } from "@/components/providers/GuestProvider";
+
+const OCCASION_SERVICE_MAP: Record<string, string> = {
+  wedding: "Wedding Planning",
+  corporate: "Event Production",
+  social: "Wedding Décor & Design",
+};
 
 export function ContactSection() {
+  const { guestName, occasion, ready } = useGuest();
+  const prefilledRef = useRef(false);
   const sectionRef = useRef<HTMLElement>(null);
   const bgImgRef = useRef<HTMLImageElement>(null);
   const leftRef = useRef<HTMLDivElement>(null);
@@ -20,6 +29,20 @@ export function ContactSection() {
   const [phone, setPhone] = useState("");
   const [eventDetails, setEventDetails] = useState("");
   const [submitted, setSubmitted] = useState(false);
+
+  // Tastefully pre-fill name & matching service from the welcome concierge
+  useEffect(() => {
+    if (!ready || prefilledRef.current) return;
+    if (!guestName && !occasion) return;
+    prefilledRef.current = true;
+    if (guestName) {
+      setName((prev) => prev || guestName);
+    }
+    const mappedService = OCCASION_SERVICE_MAP[occasion];
+    if (mappedService) {
+      setSelectedServices([mappedService]);
+    }
+  }, [ready, guestName, occasion]);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -165,8 +188,9 @@ export function ContactSection() {
             </h2>
 
             <p className="mt-5 max-w-sm text-[15px] leading-relaxed text-white/85">
-              {BRAND_PROFILE.philosophy} Share your occasion and preferred dates
-              with our team in Ahmedabad.
+              {guestName
+                ? `${guestName}, every celebration has a story. Share your occasion and preferred dates with our team in Ahmedabad.`
+                : `${BRAND_PROFILE.philosophy} Share your occasion and preferred dates with our team in Ahmedabad.`}
             </p>
 
             <div className="mt-10 space-y-4 border-t border-white/15 pt-7">
@@ -315,11 +339,10 @@ export function ContactSection() {
                           key={service.id}
                           type="button"
                           onClick={() => toggleService(service.label)}
-                          className={`rounded-full border px-4 py-1.5 text-xs font-medium tracking-wide transition-all ${
-                            active
+                          className={`rounded-full border px-4 py-1.5 text-xs font-medium tracking-wide transition-all ${active
                               ? "border-[#e0b95a] bg-[#e0b95a]/20 text-[#edd37e]"
                               : "border-white/15 bg-white/[0.03] text-white/75 hover:border-white/35 hover:text-white"
-                          }`}
+                            }`}
                         >
                           {service.label}
                         </button>

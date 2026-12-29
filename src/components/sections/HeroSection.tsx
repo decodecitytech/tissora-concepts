@@ -10,6 +10,7 @@ import {
   MOBILE_HERO_SCENES,
   type HeroScene,
 } from "@/data/navigation";
+import { useGuest } from "@/components/providers/GuestProvider";
 import {
   fetchHeroFrameBlob,
   getHeroFrameConfig,
@@ -19,9 +20,8 @@ import {
 // Balanced decoded ImageBitmap windows (native 1080x1920 portrait on mobile; 1920x1080 landscape on desktop)
 const DESKTOP_WINDOW_BEHIND = 16;
 const DESKTOP_WINDOW_AHEAD = 24;
-const MOBILE_WINDOW_BEHIND = 4;
-const MOBILE_WINDOW_AHEAD = 6;
-const IDLE_SWITCH_MS = 3800;
+const MOBILE_WINDOW_BEHIND = 6;
+const MOBILE_WINDOW_AHEAD = 8;
 const FILM_GRAIN_URI =
   "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")";
 
@@ -36,6 +36,8 @@ function getSceneIndex(frameNumber: number, scenes: HeroScene[]): number {
 }
 
 export function HeroSection() {
+  const { occasion, hasEntered } = useGuest();
+  const occasionAppliedRef = useRef(false);
   const sectionRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const bitmapsRef = useRef<Map<number, ImageBitmap>>(new Map());
@@ -47,8 +49,6 @@ export function HeroSection() {
   const lastDrawnFrameRef = useRef<number>(-1);
   const activeSceneRef = useRef<number>(0);
   const rafIdRef = useRef<number | null>(null);
-  const lastActivityRef = useRef<number>(0);
-  const heroProgressRef = useRef<number>(0);
   const jumpToSceneRef = useRef<((sceneIdx: number) => void) | null>(null);
   const [activeSceneIndex, setActiveSceneIndex] = useState(0);
   const [isMobileView, setIsMobileView] = useState(false);
@@ -68,7 +68,6 @@ export function HeroSection() {
     rafIdRef.current = null;
     lastDrawnFrameRef.current = -1;
     loadingRef.current.clear();
-    lastActivityRef.current = performance.now();
     const isMobile = isMobileHeroViewport();
     const activeScenes = isMobile ? MOBILE_HERO_SCENES : HERO_SCENES;
     setIsMobileView(isMobile);
@@ -110,17 +109,30 @@ export function HeroSection() {
       let bitmap = bitmapsRef.current.get(safeIndex);
 
       if (!bitmap) {
-        // Only fall back within +-6 frames so visuals never snap across scenes
+        // Only fall back within +-6 frames AND within the same scene so frames never snap across sections
+        const safeSceneIdx = getSceneIndex(safeIndex + 1, activeScenes);
         for (let offset = 1; offset <= 6; offset++) {
-          const prev = bitmapsRef.current.get(safeIndex - offset);
-          if (prev) {
-            bitmap = prev;
-            break;
+          const prevIdx = safeIndex - offset;
+          if (
+            prevIdx >= 0 &&
+            getSceneIndex(prevIdx + 1, activeScenes) === safeSceneIdx
+          ) {
+            const prev = bitmapsRef.current.get(prevIdx);
+            if (prev) {
+              bitmap = prev;
+              break;
+            }
           }
-          const next = bitmapsRef.current.get(safeIndex + offset);
-          if (next) {
-            bitmap = next;
-            break;
+          const nextIdx = safeIndex + offset;
+          if (
+            nextIdx < totalFrames &&
+            getSceneIndex(nextIdx + 1, activeScenes) === safeSceneIdx
+          ) {
+            const next = bitmapsRef.current.get(nextIdx);
+            if (next) {
+              bitmap = next;
+              break;
+            }
           }
         }
       }
@@ -249,11 +261,11 @@ export function HeroSection() {
 
       const rounded = Math.round(displayedFrameRef.current);
       if (rounded !== lastDrawnFrameRef.current) {
-        // Prioritize decoding the destination window on large jumps instead of thrashing skipped frames
-        const windowCenter = Math.abs(diff) > 8 ? Math.round(target) : rounded;
+        // Prioritize decoding the destination window on very large jumps instead of thrashing skipped frames
+        const windowCenter = Math.abs(diff) > 16 ? Math.round(target) : rounded;
         updateWindow(windowCenter);
-        updateProgressBars(rounded + 1);
         if (drawFrame(rounded)) {
+          updateProgressBars(rounded + 1);
           lastDrawnFrameRef.current = rounded;
         }
       }
@@ -291,33 +303,13 @@ export function HeroSection() {
     jumpToSceneRef.current = (sceneIdx: number) => {
       const targetScene = activeScenes[sceneIdx];
       if (!targetScene) return;
-      lastActivityRef.current = performance.now();
       setTargetFrame(targetScene.startFrame - 1, true);
     };
-
-    const markUserScroll = () => {
-      lastActivityRef.current = performance.now();
-    };
-
-    const idleInterval = setInterval(() => {
-      if (isCancelled) return;
-      const heroInView = heroProgressRef.current < 0.98 && window.scrollY < 3200;
-      const idleElapsed = performance.now() - lastActivityRef.current;
-      if (heroInView && idleElapsed >= IDLE_SWITCH_MS) {
-        const nextSceneIdx = (activeSceneRef.current + 1) % activeScenes.length;
-        const nextFirstFrame = activeScenes[nextSceneIdx].startFrame - 1;
-        lastActivityRef.current = performance.now();
-        setTargetFrame(nextFirstFrame, true);
-      }
-    }, 500);
 
     const onResize = () => {
       drawFrame(Math.round(displayedFrameRef.current));
     };
     window.addEventListener("resize", onResize, { passive: true });
-    window.addEventListener("scroll", markUserScroll, { passive: true });
-    window.addEventListener("wheel", markUserScroll, { passive: true });
-    window.addEventListener("touchstart", markUserScroll, { passive: true });
 
     gsap.registerPlugin(ScrollTrigger);
 
@@ -330,8 +322,6 @@ export function HeroSection() {
         scrub: true,
         anticipatePin: 1,
         onUpdate: (self) => {
-          heroProgressRef.current = self.progress;
-          lastActivityRef.current = performance.now();
           setTargetFrame(self.progress * (totalFrames - 1));
         },
       });
@@ -339,15 +329,11 @@ export function HeroSection() {
 
     return () => {
       isCancelled = true;
-      clearInterval(idleInterval);
       if (rafIdRef.current !== null) {
         cancelAnimationFrame(rafIdRef.current);
         rafIdRef.current = null;
       }
       window.removeEventListener("resize", onResize);
-      window.removeEventListener("scroll", markUserScroll);
-      window.removeEventListener("wheel", markUserScroll);
-      window.removeEventListener("touchstart", markUserScroll);
       gsapCtx.revert();
       for (const bmp of bitmapsRef.current.values()) {
         bmp.close();
@@ -355,6 +341,24 @@ export function HeroSection() {
       bitmapsRef.current.clear();
     };
   }, []);
+
+  // Jump once to the scene matching the visitor's welcome selection (never overrides later scrolling)
+  useEffect(() => {
+    if (!hasEntered || !occasion || occasion === "exploring" || occasionAppliedRef.current) {
+      return;
+    }
+    const targetIdMap: Record<string, string> = {
+      wedding: isMobileView ? "mobile-wedding" : "wedding",
+      corporate: isMobileView ? "mobile-corporate" : "production",
+      social: isMobileView ? "mobile-decor" : "fabrication",
+    };
+    const targetId = targetIdMap[occasion];
+    const targetIdx = scenes.findIndex((s) => s.id === targetId);
+    if (targetIdx !== -1 && jumpToSceneRef.current) {
+      occasionAppliedRef.current = true;
+      jumpToSceneRef.current(targetIdx);
+    }
+  }, [hasEntered, occasion, isMobileView, scenes]);
 
   return (
     <section
@@ -407,109 +411,109 @@ export function HeroSection() {
       />
 
       {/* Clean Swiss Editorial Content */}
-              <div className="relative z-10 flex h-full w-full flex-col justify-end">
-                <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col justify-end px-4 pb-4 pt-20 sm:px-6 sm:pb-6 sm:pt-24 lg:px-10">
-                  {/* Compact Frosted Glass Card — Lighter Mobile Surface (avoids per-frame canvas blur jank); Preserved on Desktop */}
-                  <div className="max-w-[330px] rounded-xl border border-white/15 bg-[#111215]/72 p-3.5 shadow-[0_16px_44px_rgba(0,0,0,0.35)] sm:max-w-[410px] sm:rounded-2xl sm:bg-[#111215]/38 sm:p-6 sm:backdrop-blur-md">
-                    <AnimatePresence mode="wait">
-                      <motion.div
-                        key={activeScene.id}
-                        initial={{ opacity: 0, y: 8 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -6 }}
-                        transition={{ duration: 0.16, ease: "easeOut" }}
+      <div className="relative z-10 flex h-full w-full flex-col justify-end">
+        <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col justify-end px-4 pb-4 pt-20 sm:px-6 sm:pb-6 sm:pt-24 lg:px-10">
+          {/* Compact Frosted Glass Card — Lighter Mobile Surface (avoids per-frame canvas blur jank); Preserved on Desktop */}
+          <div className="max-w-[330px] rounded-xl border border-white/15 bg-[#111215]/72 p-3.5 shadow-[0_16px_44px_rgba(0,0,0,0.35)] sm:max-w-[410px] sm:rounded-2xl sm:bg-[#111215]/38 sm:p-6 sm:backdrop-blur-md">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeScene.id}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.16, ease: "easeOut" }}
+              >
+                <div className="mb-1.5 flex items-center gap-2 sm:mb-2.5">
+                  <span className="font-mono text-[10px] font-semibold text-[#edd37e] sm:text-[11px]">
+                    {activeScene.index}
+                  </span>
+                  <span className="h-px w-3.5 bg-[#e0b95a]/60 sm:w-4" />
+                  <p className="truncate text-[9px] font-semibold uppercase tracking-[0.2em] text-white/90 sm:text-[10px] sm:tracking-[0.26em]">
+                    {activeScene.eyebrow}
+                  </p>
+                </div>
+
+                <h1 className="font-[family-name:var(--font-serif)] text-2xl font-medium leading-[1.02] tracking-tight text-white sm:text-5xl sm:leading-[0.98]">
+                  {activeScene.headlineTop}{" "}
+                  <span className="text-gold-metallic italic font-semibold">
+                    {activeScene.headlineGold}
+                  </span>
+                </h1>
+
+                <p className="mt-1.5 line-clamp-2 text-[11px] leading-snug text-white/85 sm:mt-3 sm:line-clamp-none sm:text-[13px] sm:leading-relaxed">
+                  {activeScene.description}
+                </p>
+              </motion.div>
+            </AnimatePresence>
+
+            <div className="mt-3 flex flex-wrap items-center gap-2 sm:mt-5 sm:gap-3">
+              <a
+                href="#services"
+                className="bg-gold-metallic group inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[11px] font-semibold tracking-wide text-[#111215] shadow-md transition-transform duration-200 hover:scale-[1.02] sm:gap-2 sm:px-5 sm:py-2 sm:text-[13px]"
+              >
+                <span>Explore Services</span>
+                <ArrowRight className="h-3 w-3 transition-transform duration-200 group-hover:translate-x-0.5 sm:h-3.5 sm:w-3.5" />
+              </a>
+
+              <a
+                href="#contact"
+                className="group inline-flex items-center gap-1 rounded-full border border-white/30 bg-white/[0.06] px-3.5 py-1.5 text-[11px] font-medium tracking-wide text-white transition-colors duration-200 hover:border-[#edd37e] hover:text-[#edd37e] sm:gap-1.5 sm:px-5 sm:py-2 sm:text-[13px]"
+              >
+                <span>Plan Your Event</span>
+                <ArrowUpRight className="h-3 w-3 text-[#e0b95a] transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 sm:h-3.5 sm:w-3.5" />
+              </a>
+            </div>
+          </div>
+        </div>
+
+        {/* 4-Chapter Scene Bar — Solid #111215 on Mobile Only (hides Gemini sparkle); Transparent on Desktop */}
+        <div className="w-full border-t border-[#e0b95a]/20 bg-[#111215] py-5 md:border-t-0 md:bg-transparent md:py-0 md:pb-10">
+          <div className="mx-auto flex min-h-[76px] max-w-7xl flex-col justify-center gap-2.5 px-4 sm:px-6 md:min-h-0 md:flex-row md:items-center md:justify-between md:gap-4 md:border-t md:border-white/15 md:pt-4 lg:px-10">
+            <div className="grid grid-cols-2 gap-x-3 gap-y-3 sm:flex sm:items-center sm:gap-8">
+              {scenes.map((scene, idx) => {
+                const isActive = idx === activeSceneIndex;
+                return (
+                  <button
+                    key={scene.id}
+                    type="button"
+                    onClick={() => jumpToSceneRef.current?.(idx)}
+                    className="min-w-0 text-left focus:outline-none sm:min-w-[120px]"
+                  >
+                    <div className="flex items-center gap-1.5 text-[10px] tracking-wide sm:gap-2 sm:text-xs">
+                      <span
+                        className={`font-mono text-[9.5px] transition-colors sm:text-[11px] ${isActive ? "text-[#edd37e]" : "text-white/45"
+                          }`}
                       >
-                        <div className="mb-1.5 flex items-center gap-2 sm:mb-2.5">
-                          <span className="font-mono text-[10px] font-semibold text-[#edd37e] sm:text-[11px]">
-                            {activeScene.index}
-                          </span>
-                          <span className="h-px w-3.5 bg-[#e0b95a]/60 sm:w-4" />
-                          <p className="text-[9px] font-semibold uppercase tracking-[0.2em] text-white/90 sm:text-[10px] sm:tracking-[0.26em]">
-                            {activeScene.eyebrow}
-                          </p>
-                        </div>
-
-                        <h1 className="font-[family-name:var(--font-serif)] text-2xl font-medium leading-[1.02] tracking-tight text-white sm:text-5xl sm:leading-[0.98]">
-                          {activeScene.headlineTop}{" "}
-                          <span className="text-gold-metallic italic font-semibold">
-                            {activeScene.headlineGold}
-                          </span>
-                        </h1>
-
-                    <p className="mt-1.5 line-clamp-2 text-[11px] leading-snug text-white/85 sm:mt-3 sm:line-clamp-none sm:text-[13px] sm:leading-relaxed">
-                      {activeScene.description}
-                    </p>
-                  </motion.div>
-                </AnimatePresence>
-
-                  <div className="mt-3 flex flex-wrap items-center gap-2 sm:mt-5 sm:gap-3">
-                    <a
-                      href="#services"
-                      className="bg-gold-metallic group inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[11px] font-semibold tracking-wide text-[#111215] shadow-md transition-transform duration-200 hover:scale-[1.02] sm:gap-2 sm:px-5 sm:py-2 sm:text-[13px]"
-                    >
-                      <span>Explore Services</span>
-                      <ArrowRight className="h-3 w-3 transition-transform duration-200 group-hover:translate-x-0.5 sm:h-3.5 sm:w-3.5" />
-                    </a>
-
-                    <a
-                      href="#contact"
-                      className="group inline-flex items-center gap-1 rounded-full border border-white/30 bg-white/[0.06] px-3.5 py-1.5 text-[11px] font-medium tracking-wide text-white transition-colors duration-200 hover:border-[#edd37e] hover:text-[#edd37e] sm:gap-1.5 sm:px-5 sm:py-2 sm:text-[13px]"
-                    >
-                      <span>Plan Your Event</span>
-                      <ArrowUpRight className="h-3 w-3 text-[#e0b95a] transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 sm:h-3.5 sm:w-3.5" />
-                    </a>
-                  </div>
-                </div>
-              </div>
-
-                {/* 4-Chapter Scene Bar — Solid #111215 on Mobile Only (hides Gemini sparkle); Transparent on Desktop */}
-                <div className="w-full border-t border-[#e0b95a]/20 bg-[#111215] py-5 md:border-t-0 md:bg-transparent md:py-0 md:pb-10">
-                  <div className="mx-auto flex min-h-[76px] max-w-7xl flex-col justify-center gap-2.5 px-4 sm:px-6 md:min-h-0 md:flex-row md:items-center md:justify-between md:gap-4 md:border-t md:border-white/15 md:pt-4 lg:px-10">
-                    <div className="grid grid-cols-2 gap-x-3 gap-y-3 sm:flex sm:items-center sm:gap-8">
-                      {scenes.map((scene, idx) => {
-                        const isActive = idx === activeSceneIndex;
-                        return (
-                          <button
-                            key={scene.id}
-                            type="button"
-                            onClick={() => jumpToSceneRef.current?.(idx)}
-                            className="min-w-0 text-left focus:outline-none sm:min-w-[120px]"
-                          >
-                            <div className="flex items-center gap-1.5 text-[10px] tracking-wide sm:gap-2 sm:text-xs">
-                              <span
-                                className={`font-mono text-[9.5px] transition-colors sm:text-[11px] ${isActive ? "text-[#edd37e]" : "text-white/45"
-                                  }`}
-                              >
-                                {scene.index}
-                              </span>
-                              <span
-                                className={`truncate font-medium transition-colors ${isActive ? "text-white" : "text-white/55 hover:text-white/80"
-                                  }`}
-                              >
-                                {scene.label}
-                              </span>
-                            </div>
-                            <div className="mt-1 h-[2px] w-full overflow-hidden rounded-full bg-white/15 sm:mt-1.5">
-                              <div
-                                ref={(el) => {
-                                  barRefs.current[idx] = el;
-                                }}
-                                className="bg-gold-metallic h-full"
-                                style={{ width: idx === 0 ? "6%" : "0%" }}
-                              />
-                            </div>
-                          </button>
-                        );
-                      })}
+                        {scene.index}
+                      </span>
+                      <span
+                        className={`truncate font-medium transition-colors ${isActive ? "text-white" : "text-white/55 hover:text-white/80"
+                          }`}
+                      >
+                        {scene.label}
+                      </span>
                     </div>
-
-                      <div className="hidden items-center gap-2 text-[11px] font-medium uppercase tracking-[0.22em] text-[#edd37e] md:flex">
-                        <span>Scroll</span>
-                        <ArrowDown className="h-3.5 w-3.5 animate-bounce" />
-                      </div>
+                    <div className="mt-1 h-[2px] w-full overflow-hidden rounded-full bg-white/15 sm:mt-1.5">
+                      <div
+                        ref={(el) => {
+                          barRefs.current[idx] = el;
+                        }}
+                        className="bg-gold-metallic h-full"
+                        style={{ width: idx === 0 ? "6%" : "0%" }}
+                      />
                     </div>
-                  </div>
-                </div>
-              </section>
-              );
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="hidden items-center gap-2 text-[11px] font-medium uppercase tracking-[0.22em] text-[#edd37e] md:flex">
+              <span>Scroll</span>
+              <ArrowDown className="h-3.5 w-3.5 animate-bounce" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
 }
